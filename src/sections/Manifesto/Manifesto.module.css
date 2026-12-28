@@ -1,0 +1,4 @@
+.manifesto {
+  padding: var(--space-section) var(--space-3);
+  border-block: 2px solid var(--color-text);
+}

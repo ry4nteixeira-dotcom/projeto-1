@@ -1,0 +1,17 @@
+.footer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-3) var(--space-5);
+  border-top: 2px solid var(--color-text);
+  color: var(--color-text-muted);
+}
+.footer p {
+  margin: 0;
+}
+.signature {
+  max-width: 18ch;
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.05;
+}

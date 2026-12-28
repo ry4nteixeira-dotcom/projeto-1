@@ -1,0 +1,87 @@
+.flavors {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.title {
+  margin: 0;
+  padding: var(--space-5) var(--space-3) var(--space-3);
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  background: var(--flavor-bg);
+  color: var(--color-text);
+}
+.stage {
+  display: grid;
+  height: min(52svh, 34rem);
+  overflow: clip;
+}
+.scene {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: var(--space-3);
+}
+.can {
+  position: relative;
+  width: auto;
+  height: calc(min(52svh, 34rem) - 2 * var(--space-3));
+}
+.ambience {
+  position: absolute;
+  inset: 0;
+}
+/* Ambientes provisórios em CSS (A05–A07 na T046). */
+.ambience[data-ambience='sabor-1'] {
+  background: repeating-linear-gradient(115deg, transparent 0 3rem, rgb(255 255 255 / 0.05) 3rem 3.5rem);
+}
+.ambience[data-ambience='sabor-2'] {
+  background: repeating-radial-gradient(circle at 80% 20%, transparent 0 2.5rem, rgb(255 255 255 / 0.05) 2.5rem 3rem);
+}
+.ambience[data-ambience='sabor-3'] {
+  background: repeating-linear-gradient(0deg, transparent 0 1.5rem, rgb(255 255 255 / 0.05) 1.5rem 1.75rem);
+}
+.text {
+  padding: var(--space-4) var(--space-3);
+}
+.text p {
+  max-width: 34ch;
+  margin: 0;
+}
+.name {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 900;
+}
+@media (min-width: 64rem) {
+  .body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: 1fr auto;
+  }
+  .stage {
+    grid-area: 1 / 2;
+    height: min(60svh, 40rem);
+  }
+  .can {
+    height: calc(min(60svh, 40rem) - 2 * var(--space-3));
+  }
+  .text {
+    grid-area: 1 / 1;
+    align-self: end;
+    padding: var(--space-5);
+  }
+  .body > fieldset {
+    grid-column: 1 / -1;
+  }
+}

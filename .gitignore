@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+dist-mvp/
+
+# Testes
+test-results/
+playwright-report/
+
+# Caches
+.vite/
+.eslintcache
+*.tsbuildinfo
+__pycache__/
+
+# Temporários
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Artefatos de produção de assets e revisão
+assets-src/photos/candidates/
+review-package/

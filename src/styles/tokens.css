@@ -1,0 +1,45 @@
+/*
+ * Design tokens semânticos.
+ * Cores e fontes são PROVISÓRIAS (neutras e do sistema) até o GATE T008.
+ *
+ * Breakpoints: variáveis CSS não funcionam em @media. Valores aceitos nas queries:
+ *   48rem (768 px)  abaixo disso, tela estreita
+ *   64rem (1024 px) desktop
+ */
+:root {
+  /* Cor (provisória) */
+  --color-bg: #111111;
+  --color-surface: #1d1d1d;
+  --color-text: #f2f2f2;
+  --color-text-muted: #b8b8b8;
+  --color-accent: #ffffff;
+  --color-focus: #ffffff;
+
+  /* Tipo (provisório) */
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.75rem);
+  --text-xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-display: clamp(3rem, 1.5rem + 7.5vw, 9rem);
+
+  /* Espaço */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-section: clamp(4rem, 2rem + 8vw, 10rem);
+
+  /* Camadas */
+  --layer-base: 0;
+  --layer-raised: 1;
+  --layer-header: 10;
+  --layer-overlay: 20;
+
+  /* Medidas */
+  --header-height: 0rem; /* passa a 4rem com o cabeçalho (T052) */
+  --target-min: 2.75rem;
+}

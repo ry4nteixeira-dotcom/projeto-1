@@ -1,0 +1,118 @@
+/* Bancada técnica assimétrica: a lata fica presa, a ficha passa ao lado. */
+.product {
+  padding: var(--space-section) var(--space-3);
+}
+.title {
+  margin: 0 0 var(--space-5);
+  font-size: clamp(3.5rem, 16vw, 14rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+.bench {
+  display: grid;
+  gap: var(--space-5);
+}
+.object {
+  align-self: start;
+}
+.frame {
+  position: relative;
+  width: min(100%, 16rem);
+  margin-inline: auto;
+  aspect-ratio: 1 / 2;
+}
+.can {
+  width: 100%;
+  height: 100%;
+}
+.point {
+  position: absolute;
+  z-index: var(--layer-raised);
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: 800;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.point[aria-expanded='true'] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.point:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .point:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+.panel {
+  position: absolute;
+  z-index: var(--layer-overlay);
+  right: 0;
+  left: 0;
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.panel p {
+  margin: 0;
+}
+.panelTitle {
+  font-weight: 900;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  padding: var(--space-4) 0 var(--space-4) var(--space-3);
+  border-top: 2px solid var(--color-text);
+  border-left: 0.5rem solid transparent;
+}
+.list li[data-open='true'] {
+  border-left-color: var(--color-text);
+}
+.list h3,
+.list p {
+  margin: 0;
+}
+.list p {
+  max-width: 40ch;
+  color: var(--color-text-muted);
+}
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+@media (min-width: 64rem) {
+  .product {
+    padding-inline: var(--space-5);
+  }
+  .bench {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .object {
+    position: sticky;
+    top: var(--space-5);
+  }
+  .list li {
+    padding-block: var(--space-6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .point {
+    transition: none;
+  }
+  .object {
+    position: static;
+  }
+}

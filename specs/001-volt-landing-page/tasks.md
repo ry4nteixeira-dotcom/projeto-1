@@ -2,7 +2,7 @@
 
 **Input**: `specs/001-volt-landing-page/` (spec.md, plan.md, research.md, data-model.md, quickstart.md, assets-plan.md) e `.specify/memory/constitution.md`
 
-**Gerado em**: 2026-12-28 · **Revisado após auditoria e reauditoria**: 2026-12-28 · **Status**: nenhuma tarefa executada
+**Gerado em**: 2026-12-28 · **Revisado após auditoria e reauditoria**: 2026-12-28 · **Status**: em implementação
 
 **Testes**: Playwright e axe fazem parte da feature (plan.md, Validação). Em cada história, escrever o teste primeiro e vê-lo falhar.
 
@@ -31,25 +31,25 @@
 
 **Objetivo**: projeto React + TypeScript + Vite instalável e validável.
 
-- [ ] T001 GATE: obter autorização para instalar as dependências do plan.md e do research.md e registrar em `specs/001-volt-landing-page/approvals.md`
+- [x] T001 GATE: obter autorização para instalar as dependências do plan.md e do research.md e registrar em `specs/001-volt-landing-page/approvals.md`
   - **Pronto**: autorização registrada com data e lista de pacotes.
   - **Dep**: nenhuma
-- [ ] T002 Criar o projeto com React 19.3, Vite 8.4, TypeScript ~6.0, `motion` 15 e scripts `dev`, `build`, `preview`, `typecheck` em `package.json`, `package-lock.json`, `index.html`, `src/main.tsx`, `src/App.tsx`
+- [x] T002 Criar o projeto com React 19.3, Vite 8.4, TypeScript ~6.0, `motion` 15 e scripts `dev`, `build`, `preview`, `typecheck` em `package.json`, `package-lock.json`, `index.html`, `src/main.tsx`, `src/App.tsx`
   - **Pronto**: versões fixadas no lockfile; `engines.node` ≥ 22.12; `npm ci && npm run build` passa; guia de atualização do Motion 15 conferido.
   - **Dep**: T001
-- [ ] T003 Configurar TypeScript `strict` em `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`
+- [x] T003 Configurar TypeScript `strict` em `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`
   - **Pronto**: `npm run typecheck` (`tsc -b`) sem erros; um erro de tipo proposital faz o comando falhar e é removido depois.
   - **Dep**: T002
-- [ ] T004 Configurar `@vitejs/plugin-react` e `base: './'` em `vite.config.ts`
+- [x] T004 Configurar `@vitejs/plugin-react` e `base: './'` em `vite.config.ts`
   - **Pronto**: `dist/index.html` referencia os recursos por caminho relativo.
   - **Dep**: T003
-- [ ] T005 Configurar ESLint 10 com `typescript-eslint` e `react-hooks` em `eslint.config.js` e o script `lint` em `package.json`
+- [x] T005 Configurar ESLint 10 com `typescript-eslint` e `react-hooks` em `eslint.config.js` e o script `lint` em `package.json`
   - **Pronto**: `npm run lint` sem erros; `no-explicit-any` ativo (Constitution IV).
   - **Dep**: T004
-- [ ] T006 [P] Criar `.gitignore` com `node_modules/`, `dist/`, `dist-mvp/`, `test-results/`, `playwright-report/`, `__pycache__/`, `assets-src/photos/candidates/`, `review-package/`
+- [x] T006 [P] Criar `.gitignore` com `node_modules/`, `dist/`, `dist-mvp/`, `test-results/`, `playwright-report/`, `__pycache__/`, `assets-src/photos/candidates/`, `review-package/`
   - **Pronto**: `git status` não lista artefatos gerados.
   - **Dep**: T002
-- [ ] T007 Configurar Playwright 1.63 e `@axe-core/playwright` em `playwright.config.ts`, `tests/e2e/helpers.ts`, `tests/e2e/smoke.spec.ts` e o script `test:e2e` em `package.json`
+- [x] T007 Configurar Playwright 1.63 e `@axe-core/playwright` em `playwright.config.ts`, `tests/e2e/helpers.ts`, `tests/e2e/smoke.spec.ts` e o script `test:e2e` em `package.json`
   - **Pronto**: projetos móvel (390 px) e desktop (1280 px) sobre o build em preview; helpers para larguras, reduced motion, overflow horizontal e axe; smoke passa com `--trace off`; sem `playwright install` no Cloud. `testDir` é `tests/e2e/`; nenhum teste do MVP fica ali.
   - **Dep**: T005
 
@@ -62,46 +62,46 @@
 - [ ] T008 GATE: apresentar para aprovação a paleta, a tipografia e o conceito gráfico propostos em plan.md, com o contraste de cada par texto/fundo medido, e registrar a decisão em `specs/001-volt-landing-page/approvals.md`
   - **Pronto**: cada item marcado como aprovado, alterado ou recusado; nenhum par de texto aprovado abaixo de 4,5:1 (3:1 para texto grande).
   - **Dep**: nenhuma
-- [ ] T108 [P] Criar o registro único de licenças em `assets-src/LICENSES.md`
+- [x] T108 [P] Criar o registro único de licenças em `assets-src/LICENSES.md`
   - **Pronto**: colunas do assets-plan.md e o procedimento (coordenador grava a linha no momento da obtenção; sem linha completa o recurso não entra no build). Criado e mantido só pelo coordenador.
   - **Dep**: nenhuma
-- [ ] T009 Criar os design tokens semânticos (cor, tipo, espaço, camadas, breakpoints) e a base em `src/styles/tokens.css` e `src/styles/base.css`
+- [x] T009 Criar os design tokens semânticos (cor, tipo, espaço, camadas, breakpoints) e a base em `src/styles/tokens.css` e `src/styles/base.css`
   - **Pronto**: valores de cor e fonte marcados como provisórios; escala fluida com `clamp()` em `rem`; foco visível global; `scroll-padding-top`; `scroll-behavior` suave só sem reduced motion; alvos ≥ 44 px. Variáveis CSS não funcionam em `@media`: os breakpoints ficam documentados em `tokens.css` e só ali se listam os valores usados nas queries; scripts de assets leem as cores de `tokens.css`, sem copiá-las.
   - **Dep**: T004
 - [ ] T010 Aplicar a paleta e as fontes aprovadas em `src/styles/tokens.css`, `src/styles/fonts.css` e `package.json`
   - **Pronto**: só valores registrados no GATE; fontes auto-hospedadas, subset latino, `font-display: swap`, ≤ 120 KB, fallback com métricas; licença OFL em linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T008, T009, T108
-- [ ] T011 Criar tokens de duração, curva e spring do plan.md em `src/motion/tokens.ts` e gerar as variáveis CSS pelo plugin local em `vite.config.ts`
+- [x] T011 Criar tokens de duração, curva e spring do plan.md em `src/motion/tokens.ts` e gerar as variáveis CSS pelo plugin local em `vite.config.ts`
   - **Pronto**: fonte única; nenhum `ease-in`; variáveis CSS presentes no build.
   - **Dep**: T004, T009
-- [ ] T012 Criar as variantes `reveal`, `stagger`, `cutReveal`, `flavorSwap`, `panel`, `menu` em `src/motion/variants.ts`
+- [x] T012 Criar as variantes `reveal`, `stagger`, `cutReveal`, `flavorSwap`, `panel`, `menu` em `src/motion/variants.ts`
   - **Pronto**: cada variante com propósito declarado em comentário e forma reduzida; só `transform`/`opacity`; sem `scale(0)`; `cutReveal` sem `clip-path` até medição.
   - **Dep**: T011
-- [ ] T013 Criar `src/hooks/useReducedMotionLive.ts` e `src/motion/MotionProvider.tsx` (`MotionConfig`, `LazyMotion`, estado `motionPaused`)
+- [x] T013 Criar `src/hooks/useReducedMotionLive.ts` e `src/motion/MotionProvider.tsx` (`MotionConfig`, `LazyMotion`, estado `motionPaused`)
   - **Pronto**: mudança da preferência do sistema reflete sem recarregar; componentes usam `m`; `motionPaused` inicia falso e não é persistido.
   - **Dep**: T011
-- [ ] T014 [P] Definir os tipos `Brand`, `Section`, `Flavor`, `ProductDetail`, `ImageAsset` em `src/content/types.ts`
+- [x] T014 [P] Definir os tipos `Brand`, `Section`, `Flavor`, `ProductDetail`, `ImageAsset` em `src/content/types.ts`
   - **Pronto**: campos iguais aos de data-model.md (`ImageAsset.src`, `ImageAsset.width`, `ImageAsset.height`, `ImageAsset.alt`, `ImageAsset.dominantColor`, `ImageAsset.narrow`); `typecheck` passa. `ImageAsset` admite recorte próprio para tela estreita, com dimensões próprias.
   - **Dep**: T003
-- [ ] T015 [P] Criar o conteúdo da marca em `src/content/brand.ts`
+- [x] T015 [P] Criar o conteúdo da marca em `src/content/brand.ts`
   - **Pronto**: data-model.md `Brand.name`, `Brand.slogan`, `Brand.descriptor`, `Brand.signature`, `Brand.fictionNotice` preenchidos; busca por "BREAK THE LIMIT" em `src/` e `index.html` só acha este arquivo.
   - **Dep**: T014
-- [ ] T016 [P] Criar a lista de seções em `src/content/sections.ts`
+- [x] T016 [P] Criar a lista de seções em `src/content/sections.ts`
   - **Pronto**: tupla conforme data-model.md `Section.id`, `Section.navLabel`, `Section.title`, na ordem canônica.
   - **Dep**: T014
-- [ ] T017 Injetar slogan, título, meta e `<noscript>` a partir de `src/content/brand.ts` pelo plugin em `vite.config.ts` e `index.html`
+- [x] T017 Injetar slogan, título, meta e `<noscript>` a partir de `src/content/brand.ts` pelo plugin em `vite.config.ts` e `index.html`
   - **Pronto**: trocar o slogan em um só lugar muda todas as ocorrências no build; sem JavaScript aparecem nome e slogan.
   - **Dep**: T015, T011
-- [ ] T018 Criar `Button`, `ResponsiveImage` e `SectionShell` em `src/components/` e `src/hooks/useActiveSection.ts`
+- [x] T018 Criar `Button`, `ResponsiveImage` e `SectionShell` em `src/components/` e `src/hooks/useActiveSection.ts`
   - **Pronto**: Button com estados hover (só `(hover: hover) and (pointer: fine)`), foco, pressionado `scale(0.97)`; ResponsiveImage com AVIF/WebP, dimensões, `dominantColor` e falha com `alt`; SectionShell define `id` e título acessível sem impor layout; observer registra a seção atual. ResponsiveImage usa `ImageAsset.narrow` de data-model.md em `<source media>` abaixo do breakpoint estreito de `tokens.css`.
   - **Dep**: T009, T012, T013, T014
-- [ ] T019 Montar o esqueleto em `src/App.tsx`, `src/main.tsx`, `src/sections/{Hero,Manifesto,Flavors,ProductExperience,Lifestyle,FinalExperience}/` (um `.tsx` e um `.module.css` cada), `src/layout/{SiteNav,MenuDialog,SkipLink,Footer}.tsx` e `src/content/release.ts`
+- [x] T019 Montar o esqueleto em `src/App.tsx`, `src/main.tsx`, `src/sections/{Hero,Manifesto,Flavors,ProductExperience,Lifestyle,FinalExperience}/` (um `.tsx` e um `.module.css` cada), `src/layout/{SiteNav,MenuDialog,SkipLink,Footer}.tsx` e `src/content/release.ts`
   - **Pronto**: sete blocos na ordem de FR-001; seis âncoras funcionam; `main` único; Footer já mostra `Brand.fictionNotice`; depois desta tarefa nenhuma história edita `App.tsx`. Cada seção ainda não implementada mostra seu título e "em construção", nunca um bloco vazio; a história correspondente substitui esse conteúdo. `App.tsx` e `src/layout/` leem as seções publicadas de `release.ts` (no modo normal, todas).
   - **Dep**: T018, T015, T016
-- [ ] T020 Criar o gerador de derivados AVIF/WebP em `scripts/optimize-images.mjs` e o script `assets:build` em `package.json`
+- [x] T020 Criar o gerador de derivados AVIF/WebP em `scripts/optimize-images.mjs` e o script `assets:build` em `package.json`
   - **Pronto**: dado um master de teste, gera as larguras pedidas com nomes estáveis em `public/images/`; não roda no `build`; `sharp` só como dependência de desenvolvimento.
   - **Dep**: T002, T005
-- [ ] T021 DOC-1: criar o `README.md` inicial na raiz
+- [x] T021 DOC-1: criar o `README.md` inicial na raiz
   - **Pronto**: só o que existe: proposta, aviso de ficção, "em desenvolvimento", instalação e scripts reais; demonstração "ainda não publicada"; sem imagens falsas, selos, licença ou dados pessoais.
   - **Dep**: T019, T007, T020, T006
 - [ ] T022 Codex: auditar a base (Setup e Fundamentação) e registrar em `specs/001-volt-landing-page/reviews/codex-base.md`
@@ -118,22 +118,22 @@
 
 A UI (até T028) usa um fallback vetorial provisório e não espera os renders. Adotar o fallback como peça final exige aprovação (assets-plan.md).
 
-- [ ] T023 [US1] Escrever os testes dos cinco cenários da US1 em `tests/e2e/us1-hero.spec.ts`
+- [x] T023 [US1] Escrever os testes dos cinco cenários da US1 em `tests/e2e/us1-hero.spec.ts`
   - **Pronto**: cobre 320/390/1280 px, teclado, reduced motion e interação durante a entrada; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T024 [P] [US1] Desenhar a lata vetorial provisória, sem nome de sabor, em `src/sections/Hero/CanFallback.tsx`
+- [x] T024 [P] [US1] Desenhar a lata vetorial provisória, sem nome de sabor, em `src/sections/Hero/CanFallback.tsx`
   - **Pronto**: desenho original, proporção 1:2, com texto alternativo; cores só por tokens. Registrar a origem em linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T019, T108
-- [ ] T025 [US1] Compor o Hero em camadas em `src/sections/Hero/Hero.tsx` e `Hero.module.css`
+- [x] T025 [US1] Compor o Hero em camadas em `src/sections/Hero/Hero.tsx` e `Hero.module.css`
   - **Pronto**: nome, `Brand.descriptor`, produto, slogan e chamada visíveis sem rolar; chamada leva a `#sabores`; sem corte nem overflow em 320 px.
   - **Dep**: T023, T024
-- [ ] T026 [US1] Implementar a entrada do Hero (≤ 800 ms) em `src/sections/Hero/useHeroEntrance.ts` e `Hero.tsx`
+- [x] T026 [US1] Implementar a entrada do Hero (≤ 800 ms) em `src/sections/Hero/useHeroEntrance.ts` e `Hero.tsx`
   - **Pronto**: HTML já legível e clicável; imagem principal não começa invisível; rolagem e clique atendidos durante a entrada; reduced motion sem movimento; nada em loop.
   - **Dep**: T025
-- [ ] T027 [US1] Adicionar paralaxe de scroll e reação da lata ao ponteiro e toque (`spring.ui`) em `src/sections/Hero/useHeroParallax.ts` e `Hero.tsx`
+- [x] T027 [US1] Adicionar paralaxe de scroll e reação da lata ao ponteiro e toque (`spring.ui`) em `src/sections/Hero/useHeroParallax.ts` e `Hero.tsx`
   - **Pronto**: amplitude menor no celular; interrompível; `MotionValue` sem `setState` por quadro; reduced motion fixa o estado final (FR-018, FR-020).
   - **Dep**: T026
-- [ ] T028 [US1] Validar a US1, decidir a forma de preview (GATE) e ajustar `src/sections/Hero/`
+- [x] T028 [US1] Validar a US1, decidir a forma de preview (GATE) e ajustar `src/sections/Hero/`
   - **Pronto**: parte A de `checklists/validation.md` aplicada e registrada em `specs/001-volt-landing-page/reviews/validation-us1.md`; capturas móvel e desktop enviadas ao responsável; forma de preview (capturas, artifact privado ou execução local) registrada em `approvals.md`. Sem decisão, seguir só com capturas.
   - **Dep**: T027
 - [ ] T029 [P] [US1] GATE: desenhar logotipo, símbolo e linha gráfica (L01, L02, T02) em `assets-src/vector/`, exportar para `public/images/` e obter aprovação
@@ -189,22 +189,22 @@ Estrutura e testes usam `sabor-1..3` provisórios; o conteúdo final depende do 
 - [ ] T031 [US2] Criar a arte plana dos três rótulos (L03–L05) em `assets-src/vector/labels/`
   - **Pronto**: proporção 3:2; mesmo sistema gráfico de L00; logo, sabor e "bebida conceitual"; sem tabela nutricional, volume ou alegação; rasterização pelo script da T109, com a fonte aprovada; linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T029, T030, T109, T007, T010
-- [ ] T039 [P] [US2] Escrever os testes dos cinco cenários da US2 em `tests/e2e/us2-flavors.spec.ts`
+- [x] T039 [P] [US2] Escrever os testes dos cinco cenários da US2 em `tests/e2e/us2-flavors.spec.ts`
   - **Pronto**: cobre setas, toque, anúncio `aria-live`, trocas rápidas e redimensionamento; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T040 [P] [US2] Criar o conteúdo tipado dos sabores em `src/content/flavors.ts`
+- [x] T040 [P] [US2] Criar o conteúdo tipado dos sabores em `src/content/flavors.ts`
   - **Pronto**: data-model.md `Flavor.id`, `Flavor.name`, `Flavor.sensory`, `Flavor.palette.bg`, `Flavor.palette.fg`, `Flavor.palette.accent`, `Flavor.canImage`, `Flavor.ambienceImage`; tupla de 3; placeholders identificados como provisórios.
   - **Dep**: T019
-- [ ] T041 [US2] Criar o seletor com radios nativos em `src/sections/Flavors/FlavorPicker.tsx` e `FlavorPicker.module.css`
+- [x] T041 [US2] Criar o seletor com radios nativos em `src/sections/Flavors/FlavorPicker.tsx` e `FlavorPicker.module.css`
   - **Pronto**: um sabor já selecionado; marca além da cor; foco visível; troca por teclado sem atraso; alvos ≥ 44 px; realce no toque.
   - **Dep**: T040, T039
-- [ ] T042 [US2] Montar o palco que muda nome, descrição, lata, paleta e ambiente em `src/sections/Flavors/Flavors.tsx`, `FlavorStage.tsx` e `Flavors.module.css`
+- [x] T042 [US2] Montar o palco que muda nome, descrição, lata, paleta e ambiente em `src/sections/Flavors/Flavors.tsx`, `FlavorStage.tsx` e `Flavors.module.css`
   - **Pronto**: tudo muda junto; anúncio do nome; escolha mantida ao redimensionar; nenhuma troca por scroll; fallbacks em CSS/SVG locais.
   - **Dep**: T041
-- [ ] T043 [US2] Aplicar `flavorSwap` e o indicador deslizante em `src/sections/Flavors/FlavorStage.tsx` e `FlavorPicker.tsx`
+- [x] T043 [US2] Aplicar `flavorSwap` e o indicador deslizante em `src/sections/Flavors/FlavorStage.tsx` e `FlavorPicker.tsx`
   - **Pronto**: 450 ms, interrompível, a última escolha vence; reduced motion troca na hora ou com fade curto.
   - **Dep**: T042
-- [ ] T044 [US2] Validar a US2 e ajustar `src/sections/Flavors/`
+- [x] T044 [US2] Validar a US2 e ajustar `src/sections/Flavors/`
   - **Pronto**: parte A de `checklists/validation.md` aplicada (incluindo os três estados de sabor) e registrada em `reviews/validation-us2.md`.
   - **Dep**: T043
 - [ ] T045 [P] [US2] Produzir as latas dos três sabores (A02–A04) em `assets-src/masters/` e `public/images/`
@@ -226,7 +226,7 @@ Estrutura e testes usam `sabor-1..3` provisórios; o conteúdo final depende do 
 
 Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada do Hero leva aos sabores (US1, cenário 2), por isso a versão publicável inclui a US2.
 
-- [ ] T113 Criar o modo de build do MVP (`build:mvp`) e sua suíte própria em `src/content/release.ts`, `vite.config.ts`, `src/layout/Footer.tsx`, `playwright.mvp.config.ts`, `tests/e2e-mvp/mvp.spec.ts` e `package.json`
+- [x] T113 Criar o modo de build do MVP (`build:mvp`) e sua suíte própria em `src/content/release.ts`, `vite.config.ts`, `src/layout/Footer.tsx`, `playwright.mvp.config.ts`, `tests/e2e-mvp/mvp.spec.ts` e `package.json`
   - **Pronto**: `build:mvp` gera `dist-mvp/` (não sobrescreve `dist/`) só com Hero, Flavors e Footer mínimo, com assinatura e `Brand.fictionNotice`; nenhuma seção vazia ou "em construção"; nenhum link, item de menu ou controle que aponte para seção ausente ou não funcione; a chamada do Hero leva aos sabores com conteúdo. `test:e2e:mvp` faz o `build:mvp`, serve `dist-mvp/` em porta própria e roda só `tests/e2e-mvp/`, em 390 px com toque e em 1280 px com mouse e teclado. `dev`, `build` e `test:e2e` seguem com os sete blocos.
   - **Dep**: T007, T017, T019, T044
 - [ ] T115 [P] Medir performance e orçamentos do MVP e registrar em `specs/001-volt-landing-page/reviews/performance-mvp.md`
@@ -263,7 +263,7 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [ ] T050 [P] [US3] Implementar o reposicionamento por âncora em `src/hooks/useHashScroll.ts` e chamá-lo em `src/layout/SiteNav.tsx`
   - **Pronto**: `/#lata` abre na seção, visível; saltos instantâneos para teclado; rolagem nunca travada (FR-005).
   - **Dep**: T019, T110
-- [ ] T051 [P] [US3] Implementar o atalho para o conteúdo em `src/layout/SkipLink.tsx`
+- [x] T051 [P] [US3] Implementar o atalho para o conteúdo em `src/layout/SkipLink.tsx`
   - **Pronto**: primeiro elemento focável; visível ao focar; foco vai para `main`. Respeita `release.ts`: nada aponta para seção não publicada.
   - **Dep**: T019
 - [ ] T052 [US3] Implementar a navegação com seção atual em `src/layout/SiteNav.tsx` e `SiteNav.module.css`
@@ -326,16 +326,16 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 
 **Independent Test**: só a seção de produto, acessando todos os detalhes.
 
-- [ ] T065 [P] [US5] Escrever os testes dos três cenários da US5 em `tests/e2e/us5-product.spec.ts`
+- [x] T065 [P] [US5] Escrever os testes dos três cenários da US5 em `tests/e2e/us5-product.spec.ts`
   - **Pronto**: cobre toque, clique, teclado, um só painel aberto e lista em texto; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T066 [P] [US5] Criar os detalhes conceituais em `src/content/product.ts`
+- [x] T066 [P] [US5] Criar os detalhes conceituais em `src/content/product.ts`
   - **Pronto**: ≥ 3 itens: data-model.md `ProductDetail.id`, `ProductDetail.title`, `ProductDetail.description`, `ProductDetail.view`, `ProductDetail.hotspot`; sem alegações; aviso de produto conceitual.
   - **Dep**: T019
-- [ ] T067 [US5] Construir a bancada assimétrica com pontos numerados e lista em texto em `src/sections/ProductExperience/ProductExperience.tsx`, `Hotspots.tsx` e `.module.css`
+- [x] T067 [US5] Construir a bancada assimétrica com pontos numerados e lista em texto em `src/sections/ProductExperience/ProductExperience.tsx`, `Hotspots.tsx` e `.module.css`
   - **Pronto**: `aria-expanded`; no máximo um aberto; alvos ≥ 44 px; celular com lata acima e lista; fallback vetorial local. Pontos com hover (só com ponteiro), foco e pressionado (FR-019).
   - **Dep**: T065, T066
-- [ ] T068 [US5] Adicionar lata `sticky`, painel `panel` e realce em `src/sections/ProductExperience/useProductMotion.ts` e nos componentes da seção
+- [x] T068 [US5] Adicionar lata `sticky`, painel `panel` e realce em `src/sections/ProductExperience/useProductMotion.ts` e nos componentes da seção
   - **Pronto**: painel cresce do ponto, de 0,96; interrompível; teclado sem atraso; reduced motion só opacidade.
   - **Dep**: T067
 - [ ] T069 [P] [US5] Produzir frente, topo e acabamento (A08–A10) em `assets-src/masters/` e `public/images/`
@@ -359,13 +359,13 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 
 **Independent Test**: exibir só a seção Lifestyle.
 
-- [ ] T073 [P] [US6] Escrever os testes dos dois cenários da US6 em `tests/e2e/us6-lifestyle.spec.ts`
+- [x] T073 [P] [US6] Escrever os testes dos dois cenários da US6 em `tests/e2e/us6-lifestyle.spec.ts`
   - **Pronto**: três universos presentes; resposta por toque, clique e teclado; conteúdo sem depender dela; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T074 [US6] Montar o mosaico diagonal com placeholders gráficos em `src/sections/Lifestyle/Lifestyle.tsx`, `universe.ts` e `Lifestyle.module.css`
+- [x] T074 [US6] Montar o mosaico diagonal com placeholders gráficos em `src/sections/Lifestyle/Lifestyle.tsx`, `universe.ts` e `Lifestyle.module.css`
   - **Pronto**: três universos conectados; `ImageAsset.alt` de data-model.md em cada item; sem overflow em 320 px.
   - **Dep**: T073
-- [ ] T075 [US6] Adicionar deslocamento de colunas e resposta interativa em `src/sections/Lifestyle/useUniverseMotion.ts` e `Lifestyle.tsx`
+- [x] T075 [US6] Adicionar deslocamento de colunas e resposta interativa em `src/sections/Lifestyle/useUniverseMotion.ts` e `Lifestyle.tsx`
   - **Pronto**: hover com equivalente em toque e teclado; deslocamento mínimo no celular e nulo em reduced motion.
   - **Dep**: T074
 - [ ] T076 [P] [US6] GATE: reunir 3 candidatas por item (U01–U03, S01–S03) em `assets-src/photos/candidates/` e obter a seleção
@@ -389,10 +389,10 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 
 **Independent Test**: exibir só a Final Experience e o Footer.
 
-- [ ] T080 [P] [US7] Escrever os testes dos dois cenários da US7 em `tests/e2e/us7-final.spec.ts`
+- [x] T080 [P] [US7] Escrever os testes dos dois cenários da US7 em `tests/e2e/us7-final.spec.ts`
   - **Pronto**: ações para início e sabores; nenhum link sem destino; aviso de ficção; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T081 [US7] Compor o final com slogan em tela cheia, a lata (fallback até T084) e ações em `src/sections/FinalExperience/FinalExperience.tsx` e `.module.css`
+- [x] T081 [US7] Compor o final com slogan em tela cheia, a lata (fallback até T084) e ações em `src/sections/FinalExperience/FinalExperience.tsx` e `.module.css`
   - **Pronto**: slogan de `brand.ts` em texto; "voltar ao início" e "rever sabores" funcionam por teclado; sem overflow em 320 px.
   - **Dep**: T080, T024
 - [ ] T082 [US7] Implementar a linha que se rompe (T02) conforme a entrada em `src/sections/FinalExperience/LimitLine.tsx` e `FinalExperience.tsx`

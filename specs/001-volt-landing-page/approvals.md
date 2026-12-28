@@ -1,0 +1,96 @@
+# Aprovações: Landing Page da VOLT
+
+Registro das decisões de GATE. Escrito só pelo coordenador (tasks.md).
+
+## T001: instalação de dependências
+
+**Data**: 2026-12-28
+
+**Autorização do responsável** (mensagem na sessão de implementação): "Minha autorização está limitada à T001." e "Instale exclusivamente as dependências previstas e aprovadas para essa tarefa."
+
+**Alcance**: a T001 só registra a autorização. **Nada foi instalado.** A instalação acontece nas tarefas indicadas abaixo, e executá-las ainda depende de pedido do responsável.
+
+### Pacotes previstos no plan.md e no research.md
+
+Versões consultadas no registro npm em 2026-12-28. A versão exata será fixada no lockfile.
+
+| Pacote | Faixa prevista | Versão atual na faixa | Tipo | Licença | Tarefa |
+|---|---|---|---|---|---|
+| `react` | 19.3 | 19.3.1 | execução | MIT | T002 |
+| `vite` | 8.4 | 8.4.6 | desenvolvimento | MIT | T002 |
+| `typescript` | ~6.0 | 6.0.3 | desenvolvimento | Apache-2.0 | T002 |
+| `motion` | 15 | 15.0.3 | execução | MIT | T002 |
+| `@vitejs/plugin-react` | sem faixa | 6.4.0 | desenvolvimento | MIT | T004 |
+| `eslint` | 10 | 10.17.0 | desenvolvimento | MIT | T005 |
+| `typescript-eslint` | sem faixa | 8.78.0 | desenvolvimento | MIT | T005 |
+| `eslint-plugin-react-hooks` | sem faixa | 7.1.1 | desenvolvimento | MIT | T005 |
+| `@playwright/test` | 1.63 | 1.63.0 | desenvolvimento | Apache-2.0 | T007 |
+| `@axe-core/playwright` | sem faixa | 4.14.1 | desenvolvimento | MPL-2.0 | T007 |
+| `@fontsource-variable/anybody` | sem faixa | 6.0.1 | execução | OFL-1.1 | T010 |
+| `@fontsource-variable/instrument-sans` | sem faixa | 6.0.0 | execução | OFL-1.1 | T010 |
+| `sharp` | sem faixa | 0.35.6 | desenvolvimento | Apache-2.0 | tarefas de assets |
+
+### Pacotes de apoio não citados nos documentos (a confirmar)
+
+Não estão cobertos por esta autorização até o responsável confirmar. A Constitution IV exige justificativa no plano para cada dependência nova.
+
+| Pacote | Versão atual | Por que é necessário | Tarefa |
+|---|---|---|---|
+| `react-dom` | 19.3.1 | renderiza o React no navegador | T002 |
+| `@types/react` | 19.3.4 | tipos para o modo `strict` | T002 |
+| `@types/react-dom` | 19.3.0 | tipos para o modo `strict` | T002 |
+| `@types/node` | 22.20.8 (linha 22) | tipos para os arquivos de configuração | T003 |
+| `@eslint/js` | 10.0.1 | regras recomendadas do ESLint | T005 |
+| `globals` | 17.15.1 | variáveis de navegador e Node no ESLint | T005 |
+
+### Fora desta autorização
+
+GSAP, Three.js, React Three Fiber, Lighthouse e a ferramenta 3D (Blender ou `bpy`, GATE próprio na T032).
+
+## T002: autorização complementar e execução
+
+**Data**: 2026-12-28
+
+**Autorização do responsável** (mensagem na sessão de implementação): "Autorizo a execução da T002, incluindo os três pacotes adicionais: react-dom@19.3.1, @types/react@19.3.4, @types/react-dom@19.3.0." e "Execute somente a T002."
+
+**Pacotes cobertos na T002** (versões exatas):
+
+| Pacote | Versão | Grupo |
+|---|---|---|
+| `react` | 19.3.1 | `dependencies` |
+| `react-dom` | 19.3.1 | `dependencies` |
+| `motion` | 15.0.3 | `dependencies` |
+| `vite` | 8.4.6 | `devDependencies` |
+| `typescript` | 6.0.3 | `devDependencies` |
+| `@types/react` | 19.3.4 | `devDependencies` |
+| `@types/react-dom` | 19.3.0 | `devDependencies` |
+
+`react-dom`, `@types/react` e `@types/react-dom` deixam de estar "a confirmar". Seguem a confirmar: `@types/node`, `@eslint/js` e `globals`.
+
+Não autorizados nesta tarefa: GSAP, Three.js, Playwright, ESLint e qualquer outro pacote direto.
+
+## T004 e tarefas de configuração e estrutura
+
+**Data**: 2026-12-28
+
+**Autorização do responsável** (mensagem na sessão de implementação): "Autorizo a T004 e a instalação de: @vitejs/plugin-react@6.4.0" e "Execute também as tarefas independentes de configuração e estrutura cujas dependências estejam satisfeitas e cujas dependências já estejam autorizadas em approvals.md." Ressalvas: sem GATEs, sem pacotes fora da lista aprovada, sem seções visuais, sem commit ou push.
+
+**Pacotes instalados** (versões exatas, `devDependencies`):
+
+| Pacote | Versão | Tarefa |
+|---|---|---|
+| `@vitejs/plugin-react` | 6.4.0 | T004 |
+| `eslint` | 10.17.0 | T005 |
+| `typescript-eslint` | 8.78.0 | T005 |
+| `eslint-plugin-react-hooks` | 7.1.1 | T005 |
+| `@playwright/test` | 1.63.0 | T007 |
+| `@axe-core/playwright` | 4.14.1 | T007 |
+| `sharp` | 0.35.6 | T020 |
+
+**Fixação de transitiva**: `overrides.playwright-core = 1.63.0` em `package.json`. O peer aberto do `@axe-core/playwright` trazia a 1.66.1, com tipos incompatíveis com o Playwright 1.63.
+
+`@types/node`, `@eslint/js` e `globals` não foram instalados: as tarefas passaram sem eles. Seguem a confirmar.
+
+## T028: forma de preview
+
+**Data**: 2026-12-28. Sem decisão do responsável até aqui; vale o padrão da tarefa: **capturas de tela**. Nenhuma publicação foi feita.

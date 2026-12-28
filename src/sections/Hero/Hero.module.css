@@ -1,0 +1,109 @@
+/* Camadas: nome ao fundo, lata cortando o nome, slogan ancorado embaixo à esquerda. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: max(34rem, 100svh);
+  padding: var(--space-3);
+  overflow: clip;
+}
+.title {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(6rem, 37vw, 34rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+}
+.titleLayer {
+  display: block;
+}
+.descriptor {
+  position: absolute;
+  top: calc(var(--space-3) + 30vw);
+  left: var(--space-3);
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.stage {
+  grid-area: 1 / 1 / 3 / 2;
+  z-index: var(--layer-raised);
+  justify-self: end;
+  align-self: stretch;
+  width: min(52%, 24rem);
+  position: relative;
+  min-height: 0;
+  margin-top: 12vw;
+  touch-action: pan-y;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.can {
+  width: 100%;
+  height: 100%;
+}
+.call {
+  grid-area: 3 / 1;
+  z-index: var(--layer-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-text);
+}
+.slogan {
+  max-width: 8ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 1rem + 8vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+@media (min-width: 64rem) {
+  .hero {
+    padding: var(--space-4) var(--space-5);
+  }
+  .stage {
+    grid-area: 1 / 1 / 4 / 2;
+    justify-self: end;
+    width: 22rem;
+    margin: 8vh 6% 6rem 0;
+  }
+  .descriptor {
+    top: auto;
+    left: var(--space-5);
+    bottom: 17rem;
+  }
+  .call {
+    border: 0;
+  }
+}
+/* Telas baixas e largas (celular deitado, zoom de 200%): tudo continua na primeira tela. */
+@media (min-width: 36rem) and (max-height: 32rem) {
+  .hero {
+    height: 100svh;
+    min-height: 20rem;
+  }
+  .title {
+    font-size: 46svh;
+  }
+  .descriptor {
+    top: calc(var(--space-3) + 38svh);
+    bottom: auto;
+  }
+  .stage {
+    grid-area: 1 / 1 / 4 / 2;
+    justify-self: end;
+    width: 9rem;
+    margin: var(--space-3) 4% 5rem 0;
+  }
+  .slogan {
+    max-width: none;
+    font-size: 2.25rem;
+  }
+}

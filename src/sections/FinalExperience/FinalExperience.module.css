@@ -1,0 +1,38 @@
+.final {
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  gap: var(--space-4);
+  min-height: 100svh;
+  padding: var(--space-5) var(--space-3);
+  overflow: clip;
+}
+.slogan {
+  grid-area: 2 / 1;
+  z-index: var(--layer-raised);
+  align-self: center;
+  margin: 0;
+  font-size: clamp(4.5rem, 24vw, 23rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+}
+.can {
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: min(34%, 16rem);
+  height: auto;
+  transform: rotate(9deg);
+}
+.actions {
+  z-index: var(--layer-raised); /* a caixa dos glifos do slogan passa da linha e cobria os botões */
+  grid-area: 3 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+@media (min-width: 64rem) {
+  .can {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+}
