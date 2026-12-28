@@ -1,3 +1,5 @@
+import { holdAtEnd } from './hold';
+
 export const FRAMES = 60;
 const frameUrl = (i: number) => `${import.meta.env.BASE_URL}images/reveal/${String(i).padStart(3, '0')}.avif`;
 
@@ -58,7 +60,8 @@ export function startReveal(root: HTMLElement, canvas: HTMLCanvasElement, { onRe
         const captions = gsap.utils.toArray<HTMLElement>('[data-caption]');
         const timeline = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 1 },
+          // Atraso curto: a volta termina enquanto a página ainda está segura.
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
         });
         timeline.to(state, { frame: FRAMES - 1, duration: 3, onUpdate: () => draw(Math.round(state.frame)) }, 0);
         timeline.fromTo('[data-row="1"]', { xPercent: 0 }, { xPercent: -30, duration: 3 }, 0);
@@ -68,6 +71,9 @@ export function startReveal(root: HTMLElement, canvas: HTMLCanvasElement, { onRe
           if (i > 0) timeline.fromTo(caption, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power3.out' }, i);
           if (i < captions.length - 1) timeline.to(caption, { autoAlpha: 0, y: -40, duration: 0.25, ease: 'power3.in' }, i + 0.75);
         });
+        const trigger = timeline.scrollTrigger;
+        if (!trigger) return undefined;
+        return holdAtEnd(() => ({ start: trigger.start, end: trigger.end }));
       }, root);
       revert = () => scope.revert();
     },
