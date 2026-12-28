@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-label="VOLT">
+  <mask id="corte"><rect width="480" height="120" fill="#fff"/><path d="M-10 96 490 26" stroke="#000" stroke-width="11"/></mask>
+  <g fill="#F2EFE6" mask="url(#corte)">
+    <path d="M4 8h38l24 64 24-64h38L88 112H44Z"/>
+    <path fill-rule="evenodd" d="M192 6c40 0 64 20 64 54s-24 54-64 54-64-20-64-54 24-54 64-54Zm0 30c-17 0-27 9-27 24s10 24 27 24 27-9 27-24-10-24-27-24Z"/>
+    <path d="M268 8h36v74h56v30h-92Z"/>
+    <path d="M356 8h120v30h-42v74h-36V38h-42Z"/>
+  </g>
+  <path d="M-10 96 490 26" stroke="#FF5A1F" stroke-width="4"/>
+</svg>

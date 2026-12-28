@@ -9,6 +9,8 @@
   margin: 0;
 }
 .signature {
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-display);
   max-width: 18ch;
   color: var(--color-text);
   font-size: var(--text-xl);

@@ -59,7 +59,7 @@
 
 **Objetivo**: base compartilhada e um esqueleto com os sete blocos, para que cada história trabalhe só na própria pasta. **Bloqueia todas as histórias.**
 
-- [ ] T008 GATE: apresentar para aprovação a paleta, a tipografia e o conceito gráfico propostos em plan.md, com o contraste de cada par texto/fundo medido, e registrar a decisão em `specs/001-volt-landing-page/approvals.md`
+- [x] T008 GATE: apresentar para aprovação a paleta, a tipografia e o conceito gráfico propostos em plan.md, com o contraste de cada par texto/fundo medido, e registrar a decisão em `specs/001-volt-landing-page/approvals.md`
   - **Pronto**: cada item marcado como aprovado, alterado ou recusado; nenhum par de texto aprovado abaixo de 4,5:1 (3:1 para texto grande).
   - **Dep**: nenhuma
 - [x] T108 [P] Criar o registro único de licenças em `assets-src/LICENSES.md`
@@ -68,7 +68,7 @@
 - [x] T009 Criar os design tokens semânticos (cor, tipo, espaço, camadas, breakpoints) e a base em `src/styles/tokens.css` e `src/styles/base.css`
   - **Pronto**: valores de cor e fonte marcados como provisórios; escala fluida com `clamp()` em `rem`; foco visível global; `scroll-padding-top`; `scroll-behavior` suave só sem reduced motion; alvos ≥ 44 px. Variáveis CSS não funcionam em `@media`: os breakpoints ficam documentados em `tokens.css` e só ali se listam os valores usados nas queries; scripts de assets leem as cores de `tokens.css`, sem copiá-las.
   - **Dep**: T004
-- [ ] T010 Aplicar a paleta e as fontes aprovadas em `src/styles/tokens.css`, `src/styles/fonts.css` e `package.json`
+- [x] T010 Aplicar a paleta e as fontes aprovadas em `src/styles/tokens.css`, `src/styles/fonts.css` e `package.json`
   - **Pronto**: só valores registrados no GATE; fontes auto-hospedadas, subset latino, `font-display: swap`, ≤ 120 KB, fallback com métricas; licença OFL em linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T008, T009, T108
 - [x] T011 Criar tokens de duração, curva e spring do plan.md em `src/motion/tokens.ts` e gerar as variáveis CSS pelo plugin local em `vite.config.ts`
@@ -136,7 +136,7 @@ A UI (até T028) usa um fallback vetorial provisório e não espera os renders. 
 - [x] T028 [US1] Validar a US1, decidir a forma de preview (GATE) e ajustar `src/sections/Hero/`
   - **Pronto**: parte A de `checklists/validation.md` aplicada e registrada em `specs/001-volt-landing-page/reviews/validation-us1.md`; capturas móvel e desktop enviadas ao responsável; forma de preview (capturas, artifact privado ou execução local) registrada em `approvals.md`. Sem decisão, seguir só com capturas.
   - **Dep**: T027
-- [ ] T029 [P] [US1] GATE: desenhar logotipo, símbolo e linha gráfica (L01, L02, T02) em `assets-src/vector/`, exportar para `public/images/` e obter aprovação
+- [x] T029 [P] [US1] GATE: desenhar logotipo, símbolo e linha gráfica (L01, L02, T02) em `assets-src/vector/`, exportar para `public/images/` e obter aprovação
   - **Pronto**: SVGs em curvas, PNG 180 e 512 do símbolo; linha completa em `assets-src/LICENSES.md`; aprovação em `approvals.md`.
   - **Dep**: T008, T020, T007, T108
 - [ ] T109 [US1] GATE: criar o rótulo de linha L00 (marca, sem nome de sabor) para a lata principal em `assets-src/vector/labels/`, com rasterização em `scripts/rasterize-labels.mjs`, e obter aprovação
@@ -183,7 +183,7 @@ A UI (até T028) usa um fallback vetorial provisório e não espera os renders. 
 
 Estrutura e testes usam `sabor-1..3` provisórios; o conteúdo final depende do GATE dos sabores.
 
-- [ ] T030 [US2] GATE: aprovar nomes, descrições sensoriais, paletas e conceito de ambiente dos três sabores e registrar em `specs/001-volt-landing-page/approvals.md`
+- [x] T030 [US2] GATE: aprovar nomes, descrições sensoriais, paletas e conceito de ambiente dos três sabores e registrar em `specs/001-volt-landing-page/approvals.md`
   - **Pronto**: três sabores aprovados; descrições sem ingredientes ou efeitos; contraste `fg`/`bg` AA medido.
   - **Dep**: T008
 - [ ] T031 [US2] Criar a arte plana dos três rótulos (L03–L05) em `assets-src/vector/labels/`
@@ -257,7 +257,7 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 
 **Independent Test**: acessar cada seção pela navegação, em celular e desktop, por toque, clique e teclado (links do Footer são verificados na US7).
 
-- [ ] T049 [P] [US3] Escrever os testes dos cinco cenários da US3 em `tests/e2e/us3-navigation.spec.ts`
+- [x] T049 [P] [US3] Escrever os testes dos cinco cenários da US3 em `tests/e2e/us3-navigation.spec.ts`
   - **Pronto**: cobre âncora direta, recarga no meio, seção ativa, skip link, menu com Esc e foco, SC-005; falha antes da implementação.
   - **Dep**: T019, T007
 - [ ] T050 [P] [US3] Implementar o reposicionamento por âncora em `src/hooks/useHashScroll.ts` e chamá-lo em `src/layout/SiteNav.tsx`
@@ -293,13 +293,13 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 
 **Independent Test**: rolar só o Manifesto, para frente, para trás e rápido.
 
-- [ ] T057 [P] [US4] Escrever os testes dos três cenários da US4 em `tests/e2e/us4-manifesto.spec.ts`
+- [x] T057 [P] [US4] Escrever os testes dos três cenários da US4 em `tests/e2e/us4-manifesto.spec.ts`
   - **Pronto**: cobre rolagem rápida, volta e reduced motion; verifica que o texto termina opaco; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T058 [P] [US4] GATE: redigir os 3 a 4 quadros do manifesto em pt-BR em `src/sections/Manifesto/frames.ts` e obter revisão
+- [x] T058 [P] [US4] GATE: redigir os 3 a 4 quadros do manifesto em pt-BR em `src/sections/Manifesto/frames.ts` e obter revisão
   - **Pronto**: une noite e performance; sem alegações (FR-013); slogan vindo de `brand.ts`; texto revisado pelo responsável. Revisão registrada em `approvals.md`.
   - **Dep**: T019
-- [ ] T059 [P] [US4] Desenhar marcações esportivas e elementos urbanos (T03, T04) em `assets-src/vector/` e `public/images/`
+- [x] T059 [P] [US4] Desenhar marcações esportivas e elementos urbanos (T03, T04) em `assets-src/vector/` e `public/images/`
   - **Pronto**: SVGs originais, sem texto em T04; linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T008, T108
 - [ ] T060 [US4] Montar o layout sequencial e estático do Manifesto em `src/sections/Manifesto/Manifesto.tsx` e `Manifesto.module.css`
@@ -368,7 +368,7 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [x] T075 [US6] Adicionar deslocamento de colunas e resposta interativa em `src/sections/Lifestyle/useUniverseMotion.ts` e `Lifestyle.tsx`
   - **Pronto**: hover com equivalente em toque e teclado; deslocamento mínimo no celular e nulo em reduced motion.
   - **Dep**: T074
-- [ ] T076 [P] [US6] GATE: reunir 3 candidatas por item (U01–U03, S01–S03) em `assets-src/photos/candidates/` e obter a seleção
+- [x] T076 [P] [US6] GATE: reunir 3 candidatas por item (U01–U03, S01–S03) em `assets-src/photos/candidates/` e obter a seleção
   - **Pronto**: quem baixa está definido (hosts bloqueados nesta sessão); licença vigente relida; sem marcas nem pessoas identificáveis sem autorização; só adultos; registro em `approvals.md`.
   - **Dep**: T008
 - [ ] T077 [US6] Aplicar duotom e gerar derivados das seis fotos em `assets-src/photos/`, `scripts/duotone.mjs` e `public/images/`

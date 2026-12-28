@@ -6,7 +6,7 @@
 .title {
   margin: 0;
   padding: var(--space-5) var(--space-3) var(--space-3);
-  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-size: clamp(2.875rem, 12vw, 9rem);
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;

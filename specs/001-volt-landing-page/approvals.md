@@ -94,3 +94,49 @@ Não autorizados nesta tarefa: GSAP, Three.js, Playwright, ESLint e qualquer out
 ## T028: forma de preview
 
 **Data**: 2026-12-28. Sem decisão do responsável até aqui; vale o padrão da tarefa: **capturas de tela**. Nenhuma publicação foi feita.
+
+## T008: identidade visual (direção A)
+
+**Data**: 2026-12-28. **Autorização do responsável**: "Aprovar direção A".
+
+| Item | Decisão |
+|---|---|
+| Paleta `#0B0B12`, `#F2EFE6`, `#FF5A1F`, `#6B3BFF` | aprovada |
+| Anybody Variable (títulos) e Instrument Sans (texto) | aprovadas |
+| Conceito "A linha do limite" | aprovado |
+
+Contrastes sobre `#0B0B12`: `#F2EFE6` 17,1:1; `#FF5A1F` 6,3:1; `#6B3BFF` 3,5:1 (só texto grande e gráficos). Texto `#0B0B12` sobre `#FF5A1F`: 6,3:1.
+
+Derivados usados no código, a partir das cores aprovadas: `surface` (92% fundo + 8% texto) e `muted` (74% texto + 26% fundo).
+
+**Pacotes instalados (T010)**: `@fontsource-variable/anybody` 6.0.1 e `@fontsource-variable/instrument-sans` 6.0.0.
+
+Não aprovados por esta mensagem: logo e linha (T029), sabores (T030), texto do manifesto (T058), ferramenta 3D (T032), fotos (T076).
+
+## Direção A: confirmação e alcance
+
+**Data**: 2026-12-28. O responsável confirmou que a Direção A já está aprovada e não deve ser perguntada de novo. A confirmação **não inclui**: nomes dos três sabores, identidade de cada sabor, ferramenta 3D (Blender/`bpy`), renders finais nem outras decisões ainda não aprovadas (entre elas, logo e linha da T029).
+
+Liberado pela Direção A: T010 e T059 (concluídas), T029 (produzida, aguarda aprovação), T030 e T076 (GATEs, aguardam decisão).
+
+## Sete decisões aceitas
+
+**Data**: 2026-12-28. **Autorização do responsável**: "Aceitar as sete", em resposta à pergunta que listava as recomendações de `checkpoint/decisoes.pdf`.
+
+| # | Tarefa | Decisão |
+|---|---|---|
+| 1 | T029 | logo, símbolo e linha (L01, L02, T02) aprovados |
+| 2 | T030 | sabores aprovados (tabela abaixo) |
+| 3 | T058 | texto do manifesto aprovado (`src/sections/Manifesto/frames.ts`) |
+| 4 | T032 | autorizada a instalação de `bpy` 5.3.1, só para renderizar |
+| 5 | T076 | composições gráficas originais em duotom no lugar de fotos; nenhuma foto de terceiros |
+| 6 | T028 | preview por capturas de tela |
+| 7 | — | um commit e push desta rodada na `claude/trusting-turing-mq4w59`, sem merge, sem PR e sem os arquivos das skills |
+
+| Sabor | Descrição sensorial | Fundo / texto | Contraste | Ambiente |
+|---|---|---|---|---|
+| Sódio | cítrico, quente, fim seco | `#FF5A1F` / `#0B0B12` | 6,3:1 | rastro de luz de rua |
+| Ultravioleta | frutas escuras, gelado | `#5A2BF0` / `#F2EFE6` | 6,0:1 | feixes de pista |
+| Giz | limpo, mineral, leve | `#F2EFE6` / `#0B0B12` | 17,1:1 | nuvem de giz |
+
+Ainda precisam de aprovação própria: rótulo L00 (T109), quadro de prova e renders da lata (T034). A autorização de commit vale uma vez.

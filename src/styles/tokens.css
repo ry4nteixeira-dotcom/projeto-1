@@ -1,23 +1,26 @@
 /*
- * Design tokens semânticos.
- * Cores e fontes são PROVISÓRIAS (neutras e do sistema) até o GATE T008.
+ * Design tokens semânticos. Cor e fontes: direção A, aprovada (approvals.md, T008).
+ * Os tons muted e surface são misturas das duas cores base.
+ * --color-ultraviolet (3,5:1 sobre o fundo): só texto grande e gráficos.
  *
  * Breakpoints: variáveis CSS não funcionam em @media. Valores aceitos nas queries:
  *   48rem (768 px)  abaixo disso, tela estreita
  *   64rem (1024 px) desktop
  */
 :root {
-  /* Cor (provisória) */
-  --color-bg: #111111;
-  --color-surface: #1d1d1d;
-  --color-text: #f2f2f2;
-  --color-text-muted: #b8b8b8;
-  --color-accent: #ffffff;
-  --color-focus: #ffffff;
+  /* Cor */
+  --color-bg: #0b0b12;
+  --color-text: #f2efe6;
+  --color-accent: #ff5a1f;
+  --color-ultraviolet: #6b3bff;
+  --color-surface: color-mix(in srgb, var(--color-bg) 92%, var(--color-text));
+  --color-text-muted: color-mix(in srgb, var(--color-text) 74%, var(--color-bg));
+  --color-focus: var(--color-accent);
 
-  /* Tipo (provisório) */
-  --font-display: system-ui, sans-serif;
-  --font-body: system-ui, sans-serif;
+  /* Tipo */
+  --font-display: 'Anybody', 'Anybody Fallback', sans-serif;
+  --font-body: 'Instrument Sans', Arial, sans-serif;
+  --stretch-display: 115%;
   --text-sm: 0.875rem;
   --text-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.75rem);

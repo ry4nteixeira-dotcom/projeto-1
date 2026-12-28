@@ -18,6 +18,8 @@
     "test:e2e:mvp": "playwright test -c playwright.mvp.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "6.0.1",
+    "@fontsource-variable/instrument-sans": "6.0.0",
     "motion": "15.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

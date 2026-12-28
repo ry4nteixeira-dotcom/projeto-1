@@ -1,0 +1,84 @@
+import { expect, test, type Page } from '@playwright/test';
+import { sections } from '../../src/content/sections';
+import { expectNoAxeViolations } from './helpers';
+
+const nav = (page: Page) => page.getByRole('navigation', { name: 'Principal' });
+const menuButton = (page: Page) => page.getByRole('button', { name: 'Menu', exact: true });
+
+/** No celular os destinos ficam no menu; no desktop, no cabeçalho. */
+async function openNav(page: Page, isMobile: boolean) {
+  if (!isMobile) return nav(page);
+  await menuButton(page).tap();
+  return page.getByRole('dialog');
+}
+
+// SC-005: no celular são duas ações (abrir o menu e escolher); no desktop, uma.
+test('leva a qualquer seção a partir de qualquer ponto em até duas ações', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./');
+  for (const section of [...sections].reverse()) {
+    const scope = await openNav(page, isMobile);
+    await scope.getByRole('link', { name: section.navLabel, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#${section.id}$`));
+    await expect(page.locator(`#${section.id} :is(h1, h2)`).first()).toBeInViewport();
+  }
+});
+
+test('indica a seção atual ao rolar', async ({ page, isMobile }) => {
+  await page.goto('./');
+  for (const section of [sections[2], sections[4]]) {
+    await page.locator(`#${section.id}`).evaluate((element) => {
+      element.scrollIntoView({ behavior: 'instant' });
+    });
+    const scope = await openNav(page, isMobile);
+    await expect(scope.locator('[aria-current]')).toHaveText(section.navLabel);
+    if (isMobile) await page.keyboard.press('Escape');
+  }
+});
+
+test('abre e recarrega na seção do endereço, sem o cabeçalho cobrir o título', async ({
+  page,
+}) => {
+  await page.goto('./#lata');
+  const heading = page.locator('#lata h2').first();
+  await expect(heading).toBeInViewport();
+  await page.reload();
+  await expect(heading).toBeInViewport();
+  await expect(nav(page)).toBeVisible();
+  const header = await page.getByRole('banner').boundingBox();
+  const title = await heading.boundingBox();
+  if (!header || !title) throw new Error('cabeçalho ou título sem caixa');
+  expect(title.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+});
+
+test('atalho leva o teclado direto ao conteúdo', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'teclado físico: coberto no projeto desktop');
+  await page.goto('./');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#conteudo')).toBeFocused();
+});
+
+test('menu móvel fecha com Esc ou destino e devolve o foco a um lugar previsível', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'o menu modal é da tela pequena');
+  await page.goto('./');
+  const dialog = page.getByRole('dialog');
+  await menuButton(page).tap();
+  await expect(dialog).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(menuButton(page)).toBeFocused();
+
+  await menuButton(page).tap();
+  await dialog.getByRole('link', { name: 'Sabores', exact: true }).tap();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#sabores')).toBeFocused();
+});

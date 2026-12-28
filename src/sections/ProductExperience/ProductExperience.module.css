@@ -4,7 +4,7 @@
 }
 .title {
   margin: 0 0 var(--space-5);
-  font-size: clamp(3.5rem, 16vw, 14rem);
+  font-size: clamp(2.875rem, 14vw, 14rem);
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
@@ -41,7 +41,8 @@
   transition: transform var(--dur-press) var(--ease-out);
 }
 .point[aria-expanded='true'] {
-  background: var(--color-text);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
   color: var(--color-bg);
 }
 .point:active {
@@ -79,7 +80,7 @@
   border-left: 0.5rem solid transparent;
 }
 .list li[data-open='true'] {
-  border-left-color: var(--color-text);
+  border-left-color: var(--color-accent);
 }
 .list h3,
 .list p {

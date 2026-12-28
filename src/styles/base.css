@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './fonts.css';
 
 *,
 *::before,
@@ -30,6 +31,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-stretch: var(--stretch-display);
   line-height: 1.1;
   text-wrap: balance;
 }

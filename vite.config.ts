@@ -10,7 +10,15 @@ const escapeHtml = (text: string): string =>
 function voltHtml(): Plugin {
   return {
     name: 'volt-html',
-    transformIndexHtml: () => [
+    // Só a fonte de títulos é pré-carregada (plan.md).
+    transformIndexHtml: (_html, { bundle }) => [
+      ...Object.keys(bundle ?? {})
+        .filter((file) => /anybody.*\.woff2$/.test(file))
+        .map((file) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `./${file}`, crossorigin: '' },
+          injectTo: 'head' as const,
+        })),
       { tag: 'title', children: escapeHtml(`${brand.name} | ${brand.slogan}`), injectTo: 'head' },
       {
         tag: 'meta',

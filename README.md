@@ -2,7 +2,7 @@
 
 Landing page de uma **marca fictícia** de energético, entre a cultura urbana noturna e a performance esportiva. Slogan provisório: BREAK THE LIMIT. O produto não está à venda.
 
-**Estado: em desenvolvimento.** Cores, fontes, nomes dos sabores e imagens ainda são provisórios e aguardam aprovação.
+**Estado: em desenvolvimento.** Identidade visual (cores, fontes e conceito "A linha do limite") aprovada. Logo, nomes dos sabores e imagens ainda são provisórios.
 
 ## Funcionalidades implementadas
 
@@ -12,7 +12,7 @@ Landing page de uma **marca fictícia** de energético, entre a cultura urbana n
 - Universo (rua, noite, treino) com quadros gráficos provisórios, encerramento e rodapé.
 - Atalho para o conteúdo, endereços por seção e respeito a movimento reduzido.
 
-Ainda faltam: texto do manifesto, barra de navegação e menu, identidade visual e imagens finais.
+Ainda faltam: texto do manifesto, barra de navegação e menu, logo e imagens finais.
 
 ## Tecnologias
 
@@ -22,6 +22,7 @@ Ainda faltam: texto do manifesto, barra de navegação e menu, identidade visual
 | Motion | 15 | animações |
 | Vite | 8 | build e servidor de desenvolvimento |
 | TypeScript | 6 | tipagem estrita |
+| Anybody e Instrument Sans | 6 (Fontsource) | tipografia auto-hospedada (OFL-1.1) |
 | CSS Modules | — | estilos por componente sobre design tokens |
 | Playwright + axe | 1.63 / 4.14 | testes e acessibilidade |
 | ESLint | 10 | análise estática |
@@ -68,9 +69,9 @@ specs/         especificação, plano, tarefas e registros
 Resultados de 2026-12-28, em Chromium:
 
 - `typecheck`, `lint` e `build` sem erros.
-- 60 testes da suíte completa e 4 do MVP aprovados, com axe.
-- Perfil móvel simulado (CPU 4x mais lenta, rede limitada): LCP 1,17 s e CLS 0.
-- JavaScript 114 KB e CSS 3 KB (gzip).
+- Suíte completa: 65 aprovados, 2 pulados por projeto e 13 falhando de propósito (testes da US3 e da US4, ainda não implementadas). MVP: 4 aprovados.
+- Perfil móvel simulado (CPU 4x mais lenta, rede limitada): LCP 1,60 s e CLS 0.
+- JavaScript 114 KB e CSS 4 KB (gzip); fontes 89 KB.
 
 **Não verificado:** INP, Safari, Firefox, Edge, aparelho real, leitor de tela, teste com pessoas e auditoria independente.
 
