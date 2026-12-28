@@ -11,6 +11,8 @@ export function Flavors({ title }: { readonly title: string }) {
   const palette = {
     '--flavor-bg': flavor.palette.bg,
     '--color-text': flavor.palette.fg,
+    '--color-focus': flavor.palette.fg,
+    '--flavor-accent': flavor.palette.accent,
   } as CSSProperties;
 
   return (

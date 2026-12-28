@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200" width="1800" height="1200">
+  <rect width="1800" height="1200" fill="#0B0B12"/>
+  <path d="M0 1086h850l55 50 77-148 50 65M1100 1110l38-32h662" fill="none" stroke="#FF5A1F" stroke-width="16"/>
+  <g transform="translate(748 1010) rotate(-90) scale(1.95)">
+  <mask id="corte"><rect width="480" height="120" fill="#fff"/><path d="M-10 96 490 26" stroke="#000" stroke-width="11"/></mask>
+  <g fill="#F2EFE6" mask="url(#corte)">
+    <path d="M4 8h38l24 64 24-64h38L88 112H44Z"/>
+    <path fill-rule="evenodd" d="M192 6c40 0 64 20 64 54s-24 54-64 54-64-20-64-54 24-54 64-54Zm0 30c-17 0-27 9-27 24s10 24 27 24 27-9 27-24-10-24-27-24Z"/>
+    <path d="M268 8h36v74h56v30h-92Z"/>
+    <path d="M356 8h120v30h-42v74h-36V38h-42Z"/>
+  </g>
+  <path d="M-10 96 490 26" stroke="#FF5A1F" stroke-width="4"/>
+</g>
+  <text transform="translate(1100 990) rotate(-90)" fill="#F2EFE6" font-family="'Instrument Sans'" font-size="54" font-weight="600">bebida conceitual</text>
+  <g transform="translate(160 130) scale(1.1)">
+  <rect width="200" height="200" fill="#FF5A1F"/>
+  <path fill="#0B0B12" d="M28 36h46l26 74 26-74h46l-50 128H78Z"/>
+  <path d="M0 132 200 80" stroke="#FF5A1F" stroke-width="13"/>
+</g>
+</svg>

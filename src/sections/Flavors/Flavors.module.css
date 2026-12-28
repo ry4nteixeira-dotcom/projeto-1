@@ -42,15 +42,10 @@
   position: absolute;
   inset: 0;
 }
-/* Ambientes provisórios em CSS (A05–A07 na T046). */
-.ambience[data-ambience='sabor-1'] {
-  background: repeating-linear-gradient(115deg, transparent 0 3rem, rgb(255 255 255 / 0.05) 3rem 3.5rem);
-}
-.ambience[data-ambience='sabor-2'] {
-  background: repeating-radial-gradient(circle at 80% 20%, transparent 0 2.5rem, rgb(255 255 255 / 0.05) 2.5rem 3rem);
-}
-.ambience[data-ambience='sabor-3'] {
-  background: repeating-linear-gradient(0deg, transparent 0 1.5rem, rgb(255 255 255 / 0.05) 1.5rem 1.75rem);
+.ambience img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .text {
   padding: var(--space-4) var(--space-3);
@@ -68,6 +63,9 @@
   .body {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: 1fr auto;
+  }
+  .ambience {
+    mask-image: linear-gradient(to right, transparent, #000 40%);
   }
   .stage {
     grid-area: 1 / 2;

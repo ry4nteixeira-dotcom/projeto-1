@@ -193,6 +193,10 @@ A rolagem nativa nunca é substituída ou travada (FR-005). Texto não fica parc
 
 Sobreposição com `sticky`, cortes diagonais e a linha do limite, sempre em CSS e `transform`. Cada seção funciona sozinha, sem depender de a anterior ter sido vista.
 
+### Decisão da T062 (2026-12-28)
+
+O palco do Manifesto fica legível só com Motion (`useScroll` + `useTransform`) e CSS `position: sticky`: cada quadro tem o próprio trecho de rolagem, o texto só se desloca e nunca fica transparente. GSAP não é adotado.
+
 ### Reduced motion
 
 - `useReducedMotionLive` acompanha a preferência em tempo real; `MotionProvider` a aplica via `MotionConfig`.

@@ -1,15 +1,18 @@
 import * as m from 'motion/react-m';
 import { Button } from '../../components/Button';
+import { ResponsiveImage } from '../../components/ResponsiveImage';
 import { SectionShell } from '../../components/SectionShell';
 import { brand } from '../../content/brand';
-import { CanFallback } from './CanFallback';
+import { canAsset } from '../../content/cans';
 import styles from './Hero.module.css';
 import { useHeroEntrance } from './useHeroEntrance';
 import { useHeroParallax } from './useHeroParallax';
 
+const can = canAsset('can-hero', `Lata de ${brand.name} envolta pela linha de energia`);
+
 export function Hero() {
   const enter = useHeroEntrance();
-  const { ref, titleY, canY, canRotate, canX, onPointerMove, rest } = useHeroParallax();
+  const { ref, titleY, echoX, canY, canRotate, canX, onPointerMove, rest } = useHeroParallax();
 
   return (
     <SectionShell
@@ -26,12 +29,16 @@ export function Hero() {
         </m.span>
       }
     >
+      <div className={styles.echo} aria-hidden="true">
+        <m.span data-motion style={{ x: echoX }}>{`${brand.name} `.repeat(4)}</m.span>
+      </div>
+      <span className={styles.glow} aria-hidden="true" />
       <p className={styles.descriptor}>{brand.descriptor}</p>
       <div className={styles.stage} onPointerMove={onPointerMove} onPointerDown={onPointerMove} onPointerLeave={rest} onPointerUp={rest} onPointerCancel={rest}>
         <m.div data-motion className={styles.layer} style={{ y: canY }}>
           <m.div data-motion className={styles.layer} {...enter(96, 80)}>
             <m.div data-motion className={styles.layer} style={{ rotate: canRotate, x: canX }}>
-              <CanFallback alt={`Lata de ${brand.name} (desenho provisório)`} className={styles.can} />
+              <ResponsiveImage image={can} priority sizes="(min-width: 64rem) 24rem, 56vw" className={styles.can} />
             </m.div>
           </m.div>
         </m.div>

@@ -7,7 +7,7 @@ export const productDetails: readonly ProductDetail[] = [
     title: 'Topo e anel',
     description: 'Tampa de alumínio com anel de abertura, desenhada para aparecer na foto de cima.',
     view: 'frente',
-    hotspot: { x: 50, y: 6 },
+    hotspot: { x: 50, y: 10 },
   },
   {
     id: 'rotulo',
@@ -21,6 +21,6 @@ export const productDetails: readonly ProductDetail[] = [
     title: 'Acabamento',
     description: 'Corpo alto e fino, com superfície escura e fosca que deixa a luz desenhar o contorno.',
     view: 'frente',
-    hotspot: { x: 22, y: 78 },
+    hotspot: { x: 24, y: 78 },
   },
 ];

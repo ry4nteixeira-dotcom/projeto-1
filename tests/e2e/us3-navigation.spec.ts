@@ -22,7 +22,11 @@ test('leva a qualquer seção a partir de qualquer ponto em até duas ações', 
     const scope = await openNav(page, isMobile);
     await scope.getByRole('link', { name: section.navLabel, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`#${section.id}$`));
-    await expect(page.locator(`#${section.id} :is(h1, h2)`).first()).toBeInViewport();
+    // Alguns títulos são só para leitor de tela: mede-se a seção, que para sob o cabeçalho.
+    await expect
+      .poll(() => page.locator(`#${section.id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+      .toBeLessThanOrEqual(66);
+    await expect(page.locator(`#${section.id}`)).toBeInViewport();
   }
 });
 
@@ -81,4 +85,14 @@ test('menu móvel fecha com Esc ou destino e devolve o foco a um lugar previsív
   await dialog.getByRole('link', { name: 'Sabores', exact: true }).tap();
   await expect(dialog).toBeHidden();
   await expect(page.locator('#sabores')).toBeFocused();
+});
+
+test('pausar movimento desliga a sequência presa à rolagem e é anunciado', async ({ page }) => {
+  await page.goto('./');
+  const pause = page.getByRole('button', { name: 'Pausar movimento' });
+  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#lata canvas')).toHaveCount(1);
+  await pause.click();
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#lata canvas')).toHaveCount(0);
 });

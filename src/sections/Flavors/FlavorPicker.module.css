@@ -42,7 +42,7 @@
   left: 0;
   width: calc(100% / 3);
   height: 0.5rem;
-  background: var(--color-accent);
+  background: var(--color-text);
   transform: translateX(calc(var(--index) * 100%));
   transition: transform var(--dur-ui) var(--ease-in-out);
 }

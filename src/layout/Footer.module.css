@@ -17,3 +17,21 @@
   font-weight: 800;
   line-height: 1.05;
 }
+.logo {
+  width: min(100%, 30rem);
+  height: auto;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-text);
+}

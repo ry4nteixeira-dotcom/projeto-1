@@ -2,7 +2,7 @@ export interface Universe {
   readonly id: 'rua' | 'noite' | 'treino';
   readonly title: string;
   readonly text: string;
-  /** Texto alternativo do quadro gráfico provisório (fotos: GATE T076). */
+  /** Texto alternativo do render original (assets-src/3d/scenes.py). */
   readonly alt: string;
 }
 
@@ -11,18 +11,18 @@ export const universes: readonly [Universe, Universe, Universe] = [
     id: 'rua',
     title: 'Rua',
     text: 'Asfalto molhado, poste aceso e o último ônibus passando.',
-    alt: 'Composição gráfica de faixas de rua (imagem provisória)',
+    alt: 'Lata VOLT Sódio no asfalto molhado, com luzes de rua ao fundo',
   },
   {
     id: 'noite',
     title: 'Noite',
     text: 'Pista cheia, grave no peito e luz cortando a fumaça.',
-    alt: 'Composição gráfica de ondas de som (imagem provisória)',
+    alt: 'Lata VOLT Ultravioleta sob feixes de luz de uma pista',
   },
   {
     id: 'treino',
     title: 'Treino',
     text: 'Giz nas mãos, cronômetro aberto e mais uma volta.',
-    alt: 'Composição gráfica de raias de pista (imagem provisória)',
+    alt: 'Lata VOLT Giz em uma pista de corrida, entre pó de giz',
   },
 ];

@@ -64,3 +64,12 @@ test('axe nos três sabores, com e sem reduced motion', async ({ page }) => {
   await radio(page, first.name).check({ force: true });
   await expectFlavor(page, first);
 });
+
+test('sabores aprovados, cada um com o próprio ambiente carregado', async ({ page }) => {
+  expect(flavors.map((flavor) => flavor.name)).toEqual(['Sódio', 'Ultravioleta', 'Giz']);
+  for (const flavor of flavors) {
+    await radio(page, flavor.name).check({ force: true });
+    const image = section(page).locator(`[data-ambience="${flavor.id}"] img`);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});

@@ -2,8 +2,8 @@ import { useEffect, useMemo } from 'react';
 import { sectionsFor } from './content/release';
 import type { SectionId } from './content/types';
 import { useActiveSection } from './hooks/useActiveSection';
+import { useHashScroll } from './hooks/useHashScroll';
 import { Footer } from './layout/Footer';
-import { MenuDialog } from './layout/MenuDialog';
 import { SiteNav } from './layout/SiteNav';
 import { SkipLink } from './layout/SkipLink';
 import { FinalExperience } from './sections/FinalExperience/FinalExperience';
@@ -28,10 +28,7 @@ export function App() {
   const ids = useMemo(() => published.map((section) => section.id), []);
   const active = useActiveSection(ids);
 
-  // O salto nativo ocorre antes de o React renderizar; repetido após a montagem.
-  useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-  }, []);
+  useHashScroll();
 
   useEffect(() => {
     if (active) document.documentElement.dataset['activeSection'] = active;
@@ -40,15 +37,14 @@ export function App() {
   return (
     <>
       <SkipLink />
-      <SiteNav />
-      <MenuDialog />
+      <SiteNav sections={published} active={active} />
       <main id="conteudo" tabIndex={-1}>
         {published.map(({ id, title }) => {
           const View = views[id];
           return <View key={id} title={title} />;
         })}
       </main>
-      <Footer />
+      <Footer sections={published} />
     </>
   );
 }

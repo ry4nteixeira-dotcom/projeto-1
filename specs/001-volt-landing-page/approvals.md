@@ -140,3 +140,19 @@ Liberado pela Direção A: T010 e T059 (concluídas), T029 (produzida, aguarda a
 | Giz | limpo, mineral, leve | `#F2EFE6` / `#0B0B12` | 17,1:1 | nuvem de giz |
 
 Ainda precisam de aprovação própria: rótulo L00 (T109), quadro de prova e renders da lata (T034). A autorização de commit vale uma vez.
+
+## Elevação visual
+
+**Data**: 2026-12-28. **Autorização do responsável** (mensagem "Quero elevar a qualidade visual da VOLT").
+
+- Direção A, logo/símbolo/linha (V1), nomes dos sabores e texto do manifesto (versão inicial): confirmados.
+- `bpy` 5.3.1: só para produzir assets 3D, em ambiente isolado. Conferido: Python 3.13.18, x86_64, Ubuntu 24.04 (glibc 2.39), 58 GB livres.
+- GSAP + ScrollTrigger: autorizado "para sequências cinematográficas em que realmente seja superior". Instalado `gsap` 3.15.1 (exato). Licença: "Standard no charge license" do GSAP (https://gsap.com/standard-license), gratuita, mas não é código aberto.
+- Skill `emil-design-eng`: instalada do repositório de Emil Kowalski (commit em `skills-lock.json`).
+- Imagens: renders e composições originais como prioridade; fotografia licenciada quando for importante para a narrativa (revê a decisão 5).
+- Preview: capturas; investigar alternativa privada navegável. Nenhuma publicação autorizada.
+- Commit e push: **não autorizados** nesta rodada.
+
+## Commit e push desta rodada
+
+2026-12-28: o responsável autorizou commit e push para `claude/trusting-turing-mq4w59` ("Autorizo commit e push"). Sem merge, sem PR. A aprovação formal dos renders e rótulos (T109, T034) segue pendente.

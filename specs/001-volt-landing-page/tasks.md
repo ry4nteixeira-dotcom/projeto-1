@@ -142,7 +142,7 @@ A UI (até T028) usa um fallback vetorial provisório e não espera os renders. 
 - [ ] T109 [US1] GATE: criar o rótulo de linha L00 (marca, sem nome de sabor) para a lata principal em `assets-src/vector/labels/`, com rasterização em `scripts/rasterize-labels.mjs`, e obter aprovação
   - **Pronto**: só L01, L02, T02 e "bebida conceitual", com cores aprovadas em T008; nenhum nome, descrição ou cor de sabor; sem tabela nutricional, volume ou alegação; linha completa em `assets-src/LICENSES.md`; aprovação em `approvals.md`. Rasterização no Chromium do Playwright com a fonte aprovada (T010) incorporada; nenhuma outra ferramenta.
   - **Dep**: T029, T007, T010
-- [ ] T032 [P] [US1] GATE: autorizar a ferramenta 3D (Blender ou `bpy`), testar um render mínimo e registrar em `assets-src/3d/README.md`
+- [x] T032 [P] [US1] GATE: autorizar a ferramenta 3D (Blender ou `bpy`), testar um render mínimo e registrar em `assets-src/3d/README.md`
   - **Pronto**: versão fixada; render de teste com alpha reproduzido pelos passos escritos; autorização em `approvals.md`. Se a ferramenta for recusada ou o teste falhar, registrar e seguir para T106.
   - **Dep**: nenhuma
 - [ ] T033 [US1] Modelar a lata, materiais, luz e câmeras em `assets-src/3d/can.blend` e `assets-src/3d/render.py`
@@ -210,7 +210,7 @@ Estrutura e testes usam `sabor-1..3` provisórios; o conteúdo final depende do 
 - [ ] T045 [P] [US2] Produzir as latas dos três sabores (A02–A04) em `assets-src/masters/` e `public/images/`
   - **Pronto**: rota A: `render.py` sem edição, mesma geometria e câmera de A01 (C2), 1200×2400 alpha, AVIF+WebP 360/560/800/1120; rota B: a lata de T107 recolorida com L03–L05. Nas duas: rótulo legível no celular em cada sabor; linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T031, T020, T034 (rota A) ou T107 (rota B)
-- [ ] T046 [P] [US2] Criar os três ambientes procedurais (A05–A07) em `scripts/ambience/`, `assets-src/masters/` e `public/images/`
+- [x] T046 [P] [US2] Criar os três ambientes procedurais (A05–A07) em `scripts/ambience/`, `assets-src/masters/` e `public/images/`
   - **Pronto**: masters 16:9 2400×1350 e 4:5 1200×1500; derivados AVIF+WebP nas larguras e limites de peso do assets-plan.md; composição original e reproduzível, conforme research.md; linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T030, T020, T108
 - [ ] T047 [US2] Integrar conteúdo aprovado e imagens em `src/content/flavors.ts`
@@ -260,22 +260,22 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [x] T049 [P] [US3] Escrever os testes dos cinco cenários da US3 em `tests/e2e/us3-navigation.spec.ts`
   - **Pronto**: cobre âncora direta, recarga no meio, seção ativa, skip link, menu com Esc e foco, SC-005; falha antes da implementação.
   - **Dep**: T019, T007
-- [ ] T050 [P] [US3] Implementar o reposicionamento por âncora em `src/hooks/useHashScroll.ts` e chamá-lo em `src/layout/SiteNav.tsx`
+- [x] T050 [P] [US3] Implementar o reposicionamento por âncora em `src/hooks/useHashScroll.ts` e chamá-lo em `src/layout/SiteNav.tsx`
   - **Pronto**: `/#lata` abre na seção, visível; saltos instantâneos para teclado; rolagem nunca travada (FR-005).
   - **Dep**: T019, T110
 - [x] T051 [P] [US3] Implementar o atalho para o conteúdo em `src/layout/SkipLink.tsx`
   - **Pronto**: primeiro elemento focável; visível ao focar; foco vai para `main`. Respeita `release.ts`: nada aponta para seção não publicada.
   - **Dep**: T019
-- [ ] T052 [US3] Implementar a navegação com seção atual em `src/layout/SiteNav.tsx` e `SiteNav.module.css`
+- [x] T052 [US3] Implementar a navegação com seção atual em `src/layout/SiteNav.tsx` e `SiteNav.module.css`
   - **Pronto**: links de `src/content/sections.ts`; `aria-current`; indicador além da cor; não cobre o foco (WCAG 2.4.11). Links com hover (só com ponteiro), foco e pressionado (FR-019). Mantém L01 (T110). Links, atalho e pausa vêm filtrados por `release.ts`.
   - **Dep**: T050, T049
-- [ ] T053 [US3] Implementar o menu móvel com `<dialog>` modal em `src/layout/MenuDialog.tsx` e `MenuDialog.module.css`
+- [x] T053 [US3] Implementar o menu móvel com `<dialog>` modal em `src/layout/MenuDialog.tsx` e `MenuDialog.module.css`
   - **Pronto**: Esc e botão fecham; escolher destino fecha; foco vai ao destino ou volta ao botão; variante `menu` a partir do gatilho. Respeita `release.ts`: nada aponta para seção não publicada.
   - **Dep**: T052
-- [ ] T054 [US3] Adicionar o botão global "pausar movimento" em `src/layout/SiteNav.tsx`
+- [x] T054 [US3] Adicionar o botão global "pausar movimento" em `src/layout/SiteNav.tsx`
   - **Pronto**: alterna `motionPaused`; estado anunciado; qualquer movimento contínuo para (FR-022); sem persistência. Respeita `release.ts`: nada aponta para seção não publicada.
   - **Dep**: T052, T013
-- [ ] T111 [US3] Validar a US3 e ajustar `src/layout/` e `src/hooks/useHashScroll.ts`
+- [x] T111 [US3] Validar a US3 e ajustar `src/layout/` e `src/hooks/useHashScroll.ts`
   - **Pronto**: parte A de `checklists/validation.md` e `us3-navigation.spec.ts` passam; registro em `reviews/validation-us3.md`. `test:e2e:mvp` continua passando.
   - **Dep**: T051, T053, T054, T113
 - [ ] T055 [US3] DOC-2: atualizar funcionalidades, scripts, estrutura e créditos (etapa Sabores e Navegação) em `README.md`
@@ -302,16 +302,16 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [x] T059 [P] [US4] Desenhar marcações esportivas e elementos urbanos (T03, T04) em `assets-src/vector/` e `public/images/`
   - **Pronto**: SVGs originais, sem texto em T04; linha completa em `assets-src/LICENSES.md`.
   - **Dep**: T008, T108
-- [ ] T060 [US4] Montar o layout sequencial e estático do Manifesto em `src/sections/Manifesto/Manifesto.tsx` e `Manifesto.module.css`
+- [x] T060 [US4] Montar o layout sequencial e estático do Manifesto em `src/sections/Manifesto/Manifesto.tsx` e `Manifesto.module.css`
   - **Pronto**: todo o texto legível sem animação; é a versão de celular e de reduced motion; composição própria (FR-024).
   - **Dep**: T057, T058
-- [ ] T061 [US4] Implementar o palco `sticky` com `useScroll`/`useTransform` e `cutReveal` em `src/sections/Manifesto/useManifestoScroll.ts` e `Manifesto.tsx`
+- [x] T061 [US4] Implementar o palco `sticky` com `useScroll`/`useTransform` e `cutReveal` em `src/sections/Manifesto/useManifestoScroll.ts` e `Manifesto.tsx`
   - **Pronto**: só telas largas; unidades `svh`; nenhum quadro preso invisível; reduced motion usa o layout estático.
   - **Dep**: T060, T008
-- [ ] T062 [US4] Avaliar se o palco fica legível só com Motion e registrar a decisão em `specs/001-volt-landing-page/plan.md`
+- [x] T062 [US4] Avaliar se o palco fica legível só com Motion e registrar a decisão em `specs/001-volt-landing-page/plan.md`
   - **Pronto**: decisão escrita. GSAP só se Motion e CSS não bastarem, com justificativa, aprovação, sem dividir propriedade do mesmo elemento; a troca vira tarefa nova. Padrão: não adotar.
   - **Dep**: T061
-- [ ] T063 [US4] Integrar T03/T04 e validar a US4 em `src/sections/Manifesto/`
+- [x] T063 [US4] Integrar T03/T04 e validar a US4 em `src/sections/Manifesto/`
   - **Pronto**: parte A de `checklists/validation.md` e `us4-manifesto.spec.ts` passam; só `transform`/`opacity` ou medição registrada; registro em `reviews/validation-us4.md`.
   - **Dep**: T062, T059
 - [ ] T064 [US4] Codex: auditar a US4 e registrar em `specs/001-volt-landing-page/reviews/codex-us4.md`
@@ -395,10 +395,10 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [x] T081 [US7] Compor o final com slogan em tela cheia, a lata (fallback até T084) e ações em `src/sections/FinalExperience/FinalExperience.tsx` e `.module.css`
   - **Pronto**: slogan de `brand.ts` em texto; "voltar ao início" e "rever sabores" funcionam por teclado; sem overflow em 320 px.
   - **Dep**: T080, T024
-- [ ] T082 [US7] Implementar a linha que se rompe (T02) conforme a entrada em `src/sections/FinalExperience/LimitLine.tsx` e `FinalExperience.tsx`
+- [x] T082 [US7] Implementar a linha que se rompe (T02) conforme a entrada em `src/sections/FinalExperience/LimitLine.tsx` e `FinalExperience.tsx`
   - **Pronto**: só `transform`/`opacity`; mais curta no celular; estado rompido estático em reduced motion.
   - **Dep**: T081, T029, T008
-- [ ] T083 [P] [US7] Completar o Footer em `src/layout/Footer.tsx` e `Footer.module.css`
+- [x] T083 [P] [US7] Completar o Footer em `src/layout/Footer.tsx` e `Footer.module.css`
   - **Pronto**: navegação de `sections.ts`; `Brand.signature` e `Brand.fictionNotice` de data-model.md; créditos em texto, se o responsável quiser; nenhum link inexistente. Usa L01. Mantém o filtro de `release.ts` e a assinatura e o aviso do Footer mínimo (T113).
   - **Dep**: T080, T029, T113
 - [ ] T084 [US7] Integrar a lata aprovada, L02 e T04 na Final Experience em `src/sections/FinalExperience/FinalExperience.tsx`
@@ -423,19 +423,19 @@ Definição aprovada em 2026-12-28 (spec.md, "Versões de entrega"): a chamada d
 - [ ] T087 Implementar entradas e transições em `src/App.tsx` e `src/sections/` (`.tsx` e `.module.css`)
   - **Pronto**: build normal com os sete blocos; `reveal`/`stagger` uma vez por seção (plan.md, Entradas); transições em CSS e `transform`; cada seção funciona sozinha; removidas em reduced motion; sem overflow. Mantém a leitura de `release.ts`; `test:e2e:mvp` continua passando.
   - **Dep**: T008, T010, T028, T036, T044, T063, T070, T078, T082, T084, T017, T110
-- [ ] T088 Gerar o grão de filme (T01) e o cartão de compartilhamento (L06) em `public/images/` e referenciá-los em `src/styles/base.css` e `index.html`
+- [x] T088 Gerar o grão de filme (T01) e o cartão de compartilhamento (L06) em `public/images/` e referenciá-los em `src/styles/base.css` e `index.html`
   - **Pronto**: grão 512×512 ≤ 40 KB; L06 1200×630 com slogan de `brand.ts`, usando a lata aprovada; produção conforme research.md; linha completa em `assets-src/LICENSES.md`. A URL absoluta de `og:image` fica pendente até haver publicação (T104).
   - **Dep**: T036, T029, T010, T020
-- [ ] T089 [P] Criar a matriz responsiva em `tests/e2e/responsive.spec.ts`
+- [x] T089 [P] Criar a matriz responsiva em `tests/e2e/responsive.spec.ts`
   - **Pronto**: 320/390/768/1280/1920 px, celular na horizontal, imagens bloqueadas e JavaScript desligado; zero overflow e corte (SC-009). Confirma os sete blocos presentes.
   - **Dep**: T087, T053, T080
-- [ ] T090 [P] Criar os testes de reduced motion, teclado e toque em `tests/e2e/motion-input.spec.ts`
+- [x] T090 [P] Criar os testes de reduced motion, teclado e toque em `tests/e2e/motion-input.spec.ts`
   - **Pronto**: preferência mudada com a página aberta; 100% das funções só por teclado e só por toque (SC-006).
   - **Dep**: T087, T053
-- [ ] T091 [P] Criar a verificação axe de página inteira em `tests/e2e/a11y.spec.ts`
+- [x] T091 [P] Criar a verificação axe de página inteira em `tests/e2e/a11y.spec.ts`
   - **Pronto**: zero violação crítica ou séria, com menu aberto, cada sabor e cada detalhe (SC-007).
   - **Dep**: T087, T053
-- [ ] T092 [P] Criar o teste de privacidade e conteúdo em `tests/e2e/privacy-content.spec.ts`
+- [x] T092 [P] Criar o teste de privacidade e conteúdo em `tests/e2e/privacy-content.spec.ts`
   - **Pronto**: nenhuma requisição a host externo, cookie, storage, `<form>` ou campo; slogan vindo de fonte única (NFR-006, SC-010). Usa o mesmo helper de privacidade da T114.
   - **Dep**: T087
 - [ ] T093 Revisar WCAG 2.2 AA manualmente e registrar em `specs/001-volt-landing-page/reviews/accessibility.md`

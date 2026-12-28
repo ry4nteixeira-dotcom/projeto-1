@@ -1,4 +1,69 @@
+/* Base: quadros em sequência (celular e movimento reduzido). */
 .manifesto {
-  padding: var(--space-section) var(--space-3);
-  border-block: 2px solid var(--color-text);
+  overflow: clip;
+}
+.panel {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 70svh;
+  padding: var(--space-6) var(--space-3);
+  overflow: clip;
+}
+.frame[data-tone='0'] .panel {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.frame[data-tone='1'] .panel {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.frame[data-tone='2'] .panel {
+  background: var(--color-ultraviolet);
+  color: var(--color-text);
+}
+.frame[data-tone='3'] .panel {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+.text {
+  position: relative;
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-display);
+  font-size: clamp(2.25rem, 9vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.frame[data-tone='3'] .text {
+  font-size: clamp(3rem, 15vw, 15rem);
+}
+.art {
+  position: absolute;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.frame[data-tone='0'] .art {
+  inset: auto 0 var(--space-4) auto;
+  width: min(90%, 60rem);
+}
+.frame[data-tone='1'] .art {
+  inset: auto var(--space-3) var(--space-4) auto;
+  width: min(40%, 18rem);
+  opacity: 1;
+}
+
+/* Palco: o quadro fica preso enquanto o próximo se aproxima. */
+.frame:has([data-stage='sticky']) {
+  height: 140svh;
+}
+.panel[data-stage='sticky'] {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  padding-inline: var(--space-6);
 }

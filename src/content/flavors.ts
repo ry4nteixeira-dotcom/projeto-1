@@ -1,25 +1,27 @@
+import { canAsset, imageSources as sources } from './cans';
 import type { Flavor, ImageAsset } from './types';
 
-/** PROVISÓRIO até o GATE T030: nomes, descrições, cores e imagens. */
-const placeholderImage = (alt: string, dominantColor: string): ImageAsset => ({
-  src: { avif: [], webp: [] },
-  width: 1200,
-  height: 2400,
-  alt,
+/** Nomes, descrições e cores aprovados na T030; latas renderizadas com a mesma geometria. */
+const ambience = (id: string, dominantColor: string): ImageAsset => ({
+  src: sources(`ambience-${id}`, [960, 1280, 1920, 2400]),
+  width: 2400,
+  height: 1350,
+  alt: '',
   dominantColor,
+  narrow: { src: sources(`ambience-${id}-tall`, [480, 800, 1200]), width: 1200, height: 1500 },
 });
 
-const flavor = (n: 1 | 2 | 3, sensory: string, bg: string, accent: string): Flavor => ({
-  id: `sabor-${n}`,
-  name: `Sabor ${n}`,
+const flavor = (id: string, name: string, sensory: string, bg: string, fg: string, accent: string): Flavor => ({
+  id,
+  name,
   sensory,
-  palette: { bg, fg: '#f2f2f2', accent },
-  canImage: placeholderImage(`Lata VOLT do Sabor ${n} (desenho provisório)`, bg),
-  ambienceImage: placeholderImage('', bg),
+  palette: { bg, fg, accent },
+  canImage: canAsset(`can-${id}`, `Lata VOLT do sabor ${name}`),
+  ambienceImage: ambience(id, bg),
 });
 
 export const flavors: readonly [Flavor, Flavor, Flavor] = [
-  flavor(1, 'Descrição provisória: a sensação do primeiro sabor.', '#141414', '#f2f2f2'),
-  flavor(2, 'Descrição provisória: a sensação do segundo sabor.', '#262626', '#bdbdbd'),
-  flavor(3, 'Descrição provisória: a sensação do terceiro sabor.', '#383838', '#d9d9d9'),
+  flavor('sodio', 'Sódio', 'Cítrico, quente, fim seco.', '#FF5A1F', '#0B0B12', '#FF5A1F'),
+  flavor('ultravioleta', 'Ultravioleta', 'Frutas escuras, gelado.', '#5A2BF0', '#F2EFE6', '#5A2BF0'),
+  flavor('giz', 'Giz', 'Limpo, mineral, leve.', '#F2EFE6', '#0B0B12', '#8A877F'),
 ];

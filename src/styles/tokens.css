@@ -10,7 +10,8 @@
 :root {
   /* Cor */
   --color-bg: #0b0b12;
-  --color-text: #f2efe6;
+  --color-brand-light: #f2efe6;
+  --color-text: var(--color-brand-light);
   --color-accent: #ff5a1f;
   --color-ultraviolet: #6b3bff;
   --color-surface: color-mix(in srgb, var(--color-bg) 92%, var(--color-text));
@@ -43,6 +44,6 @@
   --layer-overlay: 20;
 
   /* Medidas */
-  --header-height: 0rem; /* passa a 4rem com o cabeçalho (T052) */
+  --header-height: 4rem;
   --target-min: 2.75rem;
 }
