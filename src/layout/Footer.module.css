@@ -35,3 +35,21 @@
   min-height: var(--target-min);
   color: var(--color-text);
 }
+@media (min-width: 64rem) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--space-6);
+    padding-inline: var(--space-5);
+  }
+  .logo {
+    grid-column: 1 / -1;
+    width: min(100%, 46rem);
+  }
+  .footer nav {
+    justify-self: end;
+  }
+  .footer > p:last-child {
+    grid-column: 1 / -1;
+  }
+}

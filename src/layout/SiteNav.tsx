@@ -1,7 +1,9 @@
+import * as m from 'motion/react-m';
 import { useState } from 'react';
 import { brand } from '../content/brand';
 import type { Section } from '../content/types';
 import { jumpFromKeyboard } from '../hooks/useHashScroll';
+import { useSmoothScroll } from '../motion/useSmoothScroll';
 import { MenuDialog } from './MenuDialog';
 import { PauseButton } from './PauseButton';
 import styles from './SiteNav.module.css';
@@ -14,6 +16,7 @@ interface SiteNavProps {
 export function SiteNav({ sections, active }: SiteNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const first = sections[0];
+  const scrollYProgress = useSmoothScroll();
 
   return (
     <header className={styles.header}>
@@ -37,6 +40,8 @@ export function SiteNav({ sections, active }: SiteNavProps) {
           Menu
         </button>
       </nav>
+      {/* Orientação: quanto da página já passou. Segue a rolagem, sem movimento próprio. */}
+      <m.span className={styles.progress} data-progress="" aria-hidden="true" style={{ scaleX: scrollYProgress }} />
       <MenuDialog sections={sections} active={active} open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );

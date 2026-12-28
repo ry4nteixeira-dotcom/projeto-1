@@ -1,5 +1,5 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useReducedMotionLive } from '../hooks/useReducedMotionLive';
 import { MotionContext } from './motionContext';
 
@@ -11,6 +11,11 @@ export function MotionProvider({ children }: { readonly children: ReactNode }) {
     () => ({ reducedMotion, motionPaused, setMotionPaused }),
     [reducedMotion, motionPaused],
   );
+
+  // O CSS só anima em laço com `data-motion="on"`: pausa e movimento reduzido param tudo.
+  useEffect(() => {
+    document.documentElement.dataset['motion'] = reducedMotion || motionPaused ? 'off' : 'on';
+  }, [reducedMotion, motionPaused]);
 
   return (
     <MotionContext value={state}>

@@ -68,6 +68,15 @@ a {
   color: inherit;
 }
 
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+html {
+  scrollbar-color: color-mix(in srgb, var(--color-text) 36%, var(--color-bg)) var(--color-bg);
+}
+
 main {
   padding-top: var(--header-height);
 }
@@ -112,4 +121,73 @@ body::after {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/*
+ * Movimento de ambiente: lento e pequeno, só com `data-motion="on"` (MotionProvider).
+ * Usa `translate`, `rotate` e `scale`, que somam com os `transform` do Motion.
+ */
+@property --x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@keyframes float {
+  from {
+    translate: 0 -0.5rem;
+    rotate: -1.4deg;
+  }
+  to {
+    translate: 0 0.5rem;
+    rotate: 1.4deg;
+  }
+}
+@keyframes breathe {
+  from {
+    scale: 0.92;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.08;
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  to {
+    translate: -16.6667% 0;
+  }
+}
+@keyframes pulse {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  70%,
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+html[data-motion='on'] [data-float] {
+  animation: float 4.5s ease-in-out infinite alternate;
+}
+html[data-motion='on'] [data-breathe] {
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+html[data-motion='on'] [data-drift] {
+  animation: drift 18s linear infinite;
+}
+html[data-motion='on'] [data-pulse]::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-accent);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: pulse 2.2s var(--ease-out) infinite;
 }

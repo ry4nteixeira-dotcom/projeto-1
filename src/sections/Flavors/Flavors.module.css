@@ -1,42 +1,64 @@
+/*
+ * A escolha e o resultado cabem juntos na tela: a seção tem a altura da área visível
+ * (tela menos cabeçalho) e o palco fica com o que sobra.
+ */
 .flavors {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  height: max(34rem, 100svh - var(--header-height));
 }
 .title {
   margin: 0;
-  padding: var(--space-5) var(--space-3) var(--space-3);
-  font-size: clamp(2.875rem, 12vw, 9rem);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  font-size: clamp(2.5rem, min(11vw, 10svh), 6rem);
   font-weight: 900;
   letter-spacing: -0.05em;
-  line-height: 0.85;
+  line-height: 0.95;
 }
 .body {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  align-content: space-between;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-height: 0;
+  /* A mola do indicador passa um pouco do último sabor: não pode alargar a página. */
+  overflow-x: clip;
   background: var(--flavor-bg);
   color: var(--color-text);
 }
 .stage {
   display: grid;
-  height: min(52svh, 34rem);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
   overflow: clip;
 }
 .scene {
   grid-area: 1 / 1;
   position: relative;
   display: grid;
-  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   min-height: 0;
-  padding: var(--space-3);
+  padding: var(--space-2);
+  container-type: size;
+}
+.layer {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+.float {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
 }
 .can {
+  grid-area: 1 / 1;
   position: relative;
-  width: auto;
-  height: calc(min(52svh, 34rem) - 2 * var(--space-3));
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 .ambience {
   position: absolute;
@@ -47,39 +69,81 @@
   height: 100%;
   object-fit: cover;
 }
+/* O nome do sabor ocupa a largura do palco, atrás da lata. O corpo segue o número de letras. */
+.giant {
+  grid-area: 1 / 1;
+  position: relative;
+  place-self: center;
+  font-family: var(--font-display);
+  font-stretch: 150%;
+  font-size: min(calc(104cqw / var(--letters)), 46cqh);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  white-space: nowrap;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.giant::before {
+  content: attr(data-name);
+}
 .text {
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-3);
 }
 .text p {
   max-width: 34ch;
   margin: 0;
 }
 .name {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-size: var(--text-xl);
   font-weight: 900;
 }
 @media (min-width: 64rem) {
   .body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .title {
+    padding-inline: var(--space-5);
   }
   .ambience {
-    mask-image: linear-gradient(to right, transparent, #000 40%);
+    mask-image: linear-gradient(to right, transparent, #000 30%);
   }
   .stage {
     grid-area: 1 / 2;
-    height: min(60svh, 40rem);
-  }
-  .can {
-    height: calc(min(60svh, 40rem) - 2 * var(--space-3));
   }
   .text {
     grid-area: 1 / 1;
     align-self: end;
     padding: var(--space-5);
   }
+  .name {
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+  }
+  .text p {
+    font-size: var(--text-lg);
+  }
   .body > fieldset {
     grid-column: 1 / -1;
+  }
+}
+/* Telas baixas e largas: texto ao lado do palco para a lata não sumir. */
+@media (min-width: 36rem) and (max-height: 32rem) {
+  .flavors {
+    height: auto;
+    min-height: 0;
+  }
+  .stage {
+    height: 70svh;
+  }
+}
+/* Celular em pé: o nome sobe pela lateral, como o logotipo na lata, sem se esconder atrás dela. */
+@media (max-width: 35.99rem) {
+  .giant {
+    justify-self: start;
+    font-size: min(calc(118cqh / var(--letters)), 20cqw);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
   }
 }

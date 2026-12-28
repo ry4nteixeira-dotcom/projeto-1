@@ -42,19 +42,70 @@
 .frame[data-tone='3'] .text {
   font-size: clamp(3rem, 15vw, 15rem);
 }
+.word {
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: bottom left;
+}
 .art {
   position: absolute;
-  opacity: 0.35;
   pointer-events: none;
 }
+/* 0: a cidade acesa, de ponta a ponta, abaixo do texto. */
 .frame[data-tone='0'] .art {
-  inset: auto 0 var(--space-4) auto;
-  width: min(90%, 60rem);
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(27%, 17rem);
 }
-.frame[data-tone='1'] .art {
-  inset: auto var(--space-3) var(--space-4) auto;
-  width: min(40%, 18rem);
-  opacity: 1;
+/* Algumas janelas piscam devagar, só com o movimento ligado. */
+:global(html[data-motion='on']) .frame[data-tone='0'] [data-twinkle] {
+  animation: twinkle 3.2s steps(1) infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.82;
+  }
+  56% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.88;
+  }
+}
+/* 1: a pista e o adesivo. A arte da pista é clara; no fundo claro ela inverte. */
+.track {
+  inset: auto var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.sticker {
+  width: min(40%, 16rem);
+}
+.ruler {
+  width: min(100%, 60rem);
+  opacity: 0.55;
+  filter: invert(1);
+}
+/* 2: o grave. */
+.frame[data-tone='2'] .art {
+  right: var(--space-3);
+  bottom: 0;
+  width: min(92%, 40rem);
+  height: auto;
+  opacity: 0.28;
+}
+/* 3: o limite rompido, de ponta a ponta. */
+.frame[data-tone='3'] .art {
+  inset: auto 0 var(--space-5);
+  width: 100%;
+  height: clamp(4rem, 14svh, 9rem);
 }
 
 /* Palco: o quadro fica preso enquanto o próximo se aproxima. */
@@ -66,4 +117,42 @@
   top: var(--header-height);
   height: calc(100svh - var(--header-height));
   padding-inline: var(--space-6);
+}
+
+/* Tela larga: a pista sai da frente do texto, que é o mais longo. */
+@media (min-width: 64rem) {
+  /* A frase mais longa ocupa a altura toda: a arte fica na coluna da direita. */
+  .track {
+    left: auto;
+    width: min(22%, 20rem);
+  }
+  .sticker {
+    width: 100%;
+  }
+  .frame[data-tone='2'] .art {
+    width: min(32%, 30rem);
+  }
+  .text {
+    max-width: 12ch;
+    font-size: clamp(4rem, min(8.5vw, 15svh), 10rem);
+  }
+  .frame[data-tone='3'] .text {
+    font-size: clamp(5rem, min(15vw, 30svh), 15rem);
+  }
+}
+
+/* Abaixo do desktop o quadro da pista reserva o rodapé para a arte, sem cobrir a frase. */
+@media (max-width: 63.99rem) {
+  .sticker {
+    width: 6.5rem;
+  }
+  .frame[data-tone='1'] .panel {
+    padding-bottom: 14rem;
+  }
+}
+/* Telas baixas (celular deitado): a frase ocupa o quadro inteiro. */
+@media (max-height: 32rem) {
+  .frame .art {
+    display: none;
+  }
 }

@@ -3,7 +3,7 @@
  * e a reduzida. Só `transform` e `opacity`; escalas nunca partem de zero.
  */
 import { stagger as staggerDelay, type Variants } from 'motion/react';
-import { duration, easing, seconds } from './tokens';
+import { duration, easing, seconds, spring } from './tokens';
 
 export interface MotionVariant {
   readonly full: Variants;
@@ -48,14 +48,37 @@ export const cutReveal: MotionVariant = {
   },
 };
 
-/** Propósito: continuidade entre um sabor e o outro. */
+/**
+ * Propósito: continuidade entre um sabor e o outro. A cor nova se abre em círculo a partir
+ * da lata, por cima da cena anterior, que só some depois de coberta.
+ */
 export const flavorSwap: MotionVariant = {
   full: {
-    hidden: { opacity: 0, x: 32 },
-    visible: { opacity: 1, x: 0, transition: transition(duration.swap) },
-    exit: { opacity: 0, x: -32, transition: transition(duration.swap) },
+    hidden: { clipPath: 'circle(0% at 50% 60%)' },
+    visible: { clipPath: 'circle(150% at 50% 60%)', transition: transition(duration.entrance) },
+    exit: { opacity: 0, transition: { delay: seconds(duration.entrance), duration: 0.01 } },
   },
   reduced: fade(duration.micro),
+};
+
+/** A lata chega girando e assenta; a anterior sai para o outro lado. */
+export const flavorCan: MotionVariant = {
+  full: {
+    hidden: (side: number) => ({ x: `${side * 70}%`, rotate: side * 24, scale: 0.8 }),
+    visible: { x: '0%', rotate: 0, scale: 1, transition: spring.object },
+    exit: (side: number) => ({ x: `${side * -70}%`, rotate: side * -24, scale: 0.8, transition: transition(duration.swap) }),
+  },
+  reduced: { hidden: {}, visible: {}, exit: {} },
+};
+
+/** O nome gigante corre no sentido contrário ao da lata: profundidade. */
+export const flavorName: MotionVariant = {
+  full: {
+    hidden: (side: number) => ({ x: `${side * -35}%` }),
+    visible: { x: '0%', transition: spring.object },
+    exit: (side: number) => ({ x: `${side * 35}%`, transition: transition(duration.swap) }),
+  },
+  reduced: { hidden: {}, visible: {}, exit: {} },
 };
 
 /** Propósito: orientação; quem usa define `transformOrigin` no ponto acionado. */

@@ -6,13 +6,14 @@ Landing page de uma **marca fictícia** de energético, entre a cultura urbana n
 
 ## Funcionalidades
 
-- Navegação fixa com seção atual, menu modal no celular, atalho para o conteúdo, endereços por seção e botão "Pausar movimento".
+- Navegação fixa com seção atual, linha de progresso da leitura, menu modal no celular, atalho para o conteúdo, endereços por seção e botão "Pausar movimento".
+- Animações com mola e rolagem amortecida: nome letra por letra, troca de sabor com abertura de cor, palavras do manifesto, latas em flutuação leve. Tudo para com "Pausar movimento" ou com a preferência de movimento reduzido.
 - Hero com a lata renderizada em 3D, entrada, paralaxe na rolagem e reação ao ponteiro e ao toque.
-- Manifesto em quatro quadros, com palco preso à rolagem em tela larga e sequência estática no celular.
-- Três sabores (Sódio, Ultravioleta e Giz), cada um com lata e ambiente próprios.
-- Apresentação da lata: giro de 360° em 60 quadros controlado pela rolagem (GSAP + ScrollTrigger, carregados só quando a seção se aproxima), seguido de três detalhes exploráveis.
-- Universo (rua, noite, treino) com cenas 3D originais.
-- Encerramento com a linha que se rompe e rodapé.
+- Manifesto em quatro quadros, cada um com arte própria (cidade, pista, grave, limite rompido), com palco preso à rolagem em tela larga e sequência estática no celular.
+- Três sabores (Sódio, Ultravioleta e Giz), cada um com lata, ambiente e nome gigante próprios. Seletor, lata e descrição cabem juntos na tela.
+- Apresentação da lata: giro de 360° em 60 quadros controlado pela rolagem (GSAP + ScrollTrigger, carregados só quando a seção se aproxima), seguido de três detalhes exploráveis pela lata ou pela ficha. Enquanto os quadros carregam, se algum falhar ou com economia de dados, fica a lata parada.
+- Universo (rua, noite, treino): três cenas em tela cheia, com os renders 3D originais, que sobem uma sobre a outra com o recorte do raio. Cada uma tem seu movimento (rastros do ônibus, feixes e equalizador, giz e um cronômetro) e leva ao sabor que mostra. Em tela baixa ou com movimento reduzido viram uma sequência comum.
+- Encerramento com as três latas (cada uma leva ao seu sabor), a linha que se rompe e rodapé.
 - Com movimento reduzido no sistema, não há paralaxe, palco nem sequência.
 
 ## Tecnologias
@@ -53,7 +54,7 @@ Recursos gerados fora do build: `node scripts/grain.mjs` (grão), `node scripts/
 
 ## Publicação
 
-Site estático de página única (seções por âncora; não há rotas nem fallback de SPA). Na Vercel, `vercel.json` define `npm ci`, `npm run build` e saída em `dist/`. O `og:image` usa o domínio de produção informado pela Vercel (ou a variável `SITE_URL`).
+Site estático de página única (seções por âncora; não há rotas nem fallback de SPA). Na Vercel, `vercel.json` define `npm ci`, `npm run build` e saída em `dist/`. O `og:image`, o `og:url` e o `canonical` usam o domínio de produção informado pela Vercel (ou a variável `SITE_URL`). `vercel.json` também envia uma Content-Security-Policy restrita à própria origem; ela pode bloquear a barra de comentários das prévias da Vercel.
 
 Os testes usam o Chromium do Playwright.
 
@@ -77,9 +78,10 @@ specs/         especificação, plano, tarefas e registros
 Resultados de 2026-12-28, em Chromium:
 
 - `typecheck`, `lint` e `build` sem erros.
-- Suíte completa: 77 aprovados, 2 pulados por projeto e 7 falhando de propósito (testes da US3, ainda não implementada). MVP: 4 aprovados.
-- Perfil móvel simulado (CPU 4x mais lenta, rede limitada): LCP 1,59 s e CLS 0.
-- JavaScript 115 KB e CSS 4 KB (gzip); fontes 89 KB.
+- Suíte completa: 158 aprovados e 20 pulados (testes que valem para um só tamanho de tela). MVP: 4 aprovados.
+- O desempenho abaixo foi medido antes das duas últimas rodadas (animações e novo Universo) e precisa ser refeito. Só o peso dos arquivos foi atualizado.
+- Perfil móvel simulado (CPU 4x mais lenta, rede limitada), mediana de 3: LCP 2,06 s, CLS 0 e 265 KB na carga inicial (antes das últimas mudanças: 2,02 s, 0 e 263 KB).
+- JavaScript inicial 122 KB e CSS 8 KB (gzip); fontes 89 KB.
 
 **Não verificado:** INP, Safari, Firefox, Edge, aparelho real, leitor de tela, teste com pessoas e auditoria independente.
 

@@ -60,8 +60,10 @@ test('abre e recarrega na seção do endereço, sem o cabeçalho cobrir o títul
 test('atalho leva o teclado direto ao conteúdo', async ({ page, isMobile }) => {
   test.skip(isMobile, 'teclado físico: coberto no projeto desktop');
   await page.goto('./');
-  await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  // A aplicação monta depois do `load`: um Tab antes disso cairia na página vazia.
+  await expect(skip).toBeAttached();
+  await page.keyboard.press('Tab');
   await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#conteudo')).toBeFocused();

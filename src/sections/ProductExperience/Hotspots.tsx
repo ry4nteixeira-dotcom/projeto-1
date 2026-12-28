@@ -12,6 +12,7 @@ export function Hotspots({ details, openId, onToggle }: HotspotsProps) {
     <button
       key={detail.id}
       type="button"
+      data-pulse=""
       className={styles.point}
       style={{ left: `${detail.hotspot.x}%`, top: `${detail.hotspot.y}%` }}
       aria-expanded={openId === detail.id}

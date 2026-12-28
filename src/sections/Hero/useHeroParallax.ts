@@ -1,7 +1,8 @@
-import { useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useRef, type PointerEvent } from 'react';
 import { useMotionState } from '../../motion/motionContext';
 import { spring } from '../../motion/tokens';
+import { useSmoothScroll } from '../../motion/useSmoothScroll';
 
 const tilting = { visualDuration: spring.ui.duration, bounce: spring.ui.bounce };
 
@@ -15,7 +16,7 @@ export function useHeroParallax() {
   const narrow = window.matchMedia('(max-width: 47.99rem)').matches;
   const amount = reducedMotion || motionPaused ? 0 : narrow ? 0.4 : 1;
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const scrollYProgress = useSmoothScroll({ target: ref, offset: ['start start', 'end start'] });
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 120 * amount]);
   const echoX = useTransform(scrollYProgress, [0, 1], [0, -320 * amount]);
   const canY = useTransform(scrollYProgress, [0, 1], [0, -80 * amount]);

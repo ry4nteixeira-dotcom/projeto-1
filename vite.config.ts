@@ -32,6 +32,19 @@ function voltHtml(siteUrl: string): Plugin {
         ['og:image', `${siteUrl}images/l06-share.jpg`],
       ].map(([property, content]) => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' as const })),
       { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
+      ...[
+        ['og:locale', 'pt_BR'],
+        ['og:image:width', '1200'],
+        ['og:image:height', '630'],
+        ['og:image:alt', `Lata de ${brand.name} ao lado do slogan ${brand.slogan}`],
+      ].map(([property, content]) => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' as const })),
+      // Endereço canônico só quando o domínio é conhecido no build.
+      ...(siteUrl.startsWith('http')
+        ? [
+            { tag: 'link', attrs: { rel: 'canonical', href: siteUrl }, injectTo: 'head' as const },
+            { tag: 'meta', attrs: { property: 'og:url', content: siteUrl }, injectTo: 'head' as const },
+          ]
+        : []),
       { tag: 'style', children: toCssVariables(), injectTo: 'head' },
       {
         tag: 'noscript',

@@ -8,13 +8,22 @@
   border-radius: 0;
   font-weight: 700;
   text-decoration: none;
-  transition: transform var(--dur-press) var(--ease-out);
+  /* Uma faixa atravessa o botão quando o ponteiro chega. */
+  background-image: linear-gradient(105deg, var(--fill) 0 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    transform var(--dur-ui) var(--ease-spring),
+    background-size var(--dur-swap) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
 }
 .solid {
-  background: var(--color-accent);
+  --fill: var(--color-text);
+  background-color: var(--color-accent);
   color: var(--color-bg);
 }
 .outline {
+  --fill: var(--color-text);
   border-color: var(--color-text);
   color: var(--color-text);
 }
@@ -23,7 +32,11 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
-    transform: translateY(-2px);
+    background-size: 100% 100%;
+    transform: translateY(-3px);
+  }
+  .outline:hover {
+    color: var(--color-bg);
   }
   .button:active {
     transform: scale(0.97);

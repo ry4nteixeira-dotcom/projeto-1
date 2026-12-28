@@ -19,9 +19,24 @@
 .option > * {
   grid-area: 1 / 1;
 }
-.option > span {
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
   pointer-events: none;
   transition: transform var(--dur-micro) var(--ease-out);
+}
+.swatch {
+  flex: none;
+  width: 0.625rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--color-text);
+  transform: skewX(-20deg);
+  transition: transform var(--dur-swap) var(--ease-spring);
+}
+.radio:checked + .label .swatch {
+  transform: skewX(-20deg) scale(1.5, 1.2);
 }
 .radio {
   appearance: none;
@@ -30,10 +45,10 @@
   margin: 0;
   cursor: pointer;
 }
-.radio:checked + span {
+.radio:checked + .label {
   font-weight: 900;
 }
-.radio:active + span {
+.radio:active + .label {
   transform: scale(0.97);
 }
 .indicator {
@@ -44,16 +59,30 @@
   height: 0.5rem;
   background: var(--color-text);
   transform: translateX(calc(var(--index) * 100%));
-  transition: transform var(--dur-ui) var(--ease-in-out);
+  transition: transform var(--dur-swap) var(--ease-spring);
 }
 @media (hover: hover) and (pointer: fine) {
-  .option:hover > span {
+  .option:hover > .label {
     transform: translateY(-3px);
+  }
+}
+@media (min-width: 48rem) {
+  .option {
+    font-family: var(--font-display);
+    font-stretch: var(--stretch-display);
+    font-weight: 700;
+  }
+}
+@media (max-width: 47.99rem) {
+  .option {
+    min-height: 3.5rem;
+    font-size: var(--text-md);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .indicator,
-  .option > span {
+  .swatch,
+  .label {
     transition: none;
   }
 }

@@ -12,10 +12,14 @@ export const duration = {
 export const easing = {
   out: [0.23, 1, 0.32, 1],
   inOut: [0.77, 0, 0.175, 1],
+  /** Passa um pouco do ponto e volta: botões, seletor, menu. */
+  spring: [0.34, 1.45, 0.5, 1],
 } as const satisfies Record<string, readonly [number, number, number, number]>;
 
 export const spring = {
   ui: { type: 'spring', duration: 0.5, bounce: 0.2 },
+  /** Objetos grandes (latas, letras): assentam com um balanço curto. */
+  object: { type: 'spring', visualDuration: 0.6, bounce: 0.32 },
 } as const;
 
 /** O Motion usa segundos. */

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { MotionProvider } from './motion/MotionProvider';
+import { FlavorProvider } from './state/FlavorProvider';
 import './styles/base.css';
 
 const root = document.getElementById('root');
@@ -13,7 +14,9 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <MotionProvider>
-      <App />
+      <FlavorProvider>
+        <App />
+      </FlavorProvider>
     </MotionProvider>
   </StrictMode>,
 );
