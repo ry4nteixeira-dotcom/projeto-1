@@ -166,3 +166,7 @@ Ainda precisam de aprovação própria: rótulo L00 (T109), quadro de prova e re
 - Promovido para produção: https://projeto-1-lilac-seven.vercel.app. Abre sem login; 109 testes passaram, 13 pulados por perfil.
 - Commit e push dos registros da publicação: autorizados ("Pode, pode fzr os commits necessários"). Sem merge e sem PR.
 - Seguem pendentes: aprovação formal do rótulo e dos renders (T109, T034), que já estão públicos; auditorias do Codex; Safari, Firefox, Edge, aparelho real e leitor de tela.
+
+## Lata e rótulo
+
+**Data**: 2026-12-28. O responsável respondeu "Sim" à pergunta "Você aprova a lata e o rótulo como estão publicados?" (rótulo L00 e renders da lata em produção; T109, T034). As caixas em `tasks.md` não foram marcadas: os arquivos exigidos por elas ainda precisam ser conferidos.
