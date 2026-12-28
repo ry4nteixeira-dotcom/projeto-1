@@ -156,3 +156,13 @@ Ainda precisam de aprovação própria: rótulo L00 (T109), quadro de prova e re
 ## Commit e push desta rodada
 
 2026-12-28: o responsável autorizou commit e push para `claude/trusting-turing-mq4w59` ("Autorizo commit e push"). Sem merge, sem PR. A aprovação formal dos renders e rótulos (T109, T034) segue pendente.
+
+## Publicação na Vercel
+
+**Data**: 2026-12-28.
+
+- Projeto importado na Vercel pelo responsável (plano Hobby); preview gerado da branch `claude/trusting-turing-mq4w59` no commit `7136f22`.
+- Preview validado: 105 testes passaram, 13 pulados por perfil, 4 falharam apenas pela barra de ferramentas que a Vercel injeta (`vercel.live`).
+- Promovido para produção: https://projeto-1-lilac-seven.vercel.app. Abre sem login; 109 testes passaram, 13 pulados por perfil.
+- Commit e push dos registros da publicação: autorizados ("Pode, pode fzr os commits necessários"). Sem merge e sem PR.
+- Seguem pendentes: aprovação formal do rótulo e dos renders (T109, T034), que já estão públicos; auditorias do Codex; Safari, Firefox, Edge, aparelho real e leitor de tela.

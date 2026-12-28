@@ -85,4 +85,4 @@ Resultados de 2026-12-28, em Chromium:
 
 ## Licenças e demonstração
 
-Recursos e origens em [assets-src/LICENSES.md](assets-src/LICENSES.md). Demonstração: ainda não publicada.
+Recursos e origens em [assets-src/LICENSES.md](assets-src/LICENSES.md). Demonstração: https://projeto-1-lilac-seven.vercel.app
