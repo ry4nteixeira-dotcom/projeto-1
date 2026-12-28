@@ -1,6 +1,6 @@
 import * as m from 'motion/react-m';
 import { Button } from '../../components/Button';
-import { ResponsiveImage } from '../../components/ResponsiveImage';
+import { Can3D } from '../../components/can3d/Can3D';
 import { SectionShell } from '../../components/SectionShell';
 import { brand } from '../../content/brand';
 import { canAsset } from '../../content/cans';
@@ -15,7 +15,7 @@ const can = canAsset('can-hero', `Lata de ${brand.name} envolta pela linha de en
 export function Hero() {
   const enter = useHeroEntrance();
   const { reducedMotion } = useMotionState();
-  const { ref, titleY, echoX, canY, canRotate, canX, onPointerMove, rest } = useHeroParallax();
+  const { ref, titleY, echoX, canY, canRotate, canX, canSpin, onPointerMove, rest } = useHeroParallax();
 
   return (
     <SectionShell
@@ -54,7 +54,15 @@ export function Hero() {
         <m.div data-motion className={styles.layer} style={{ y: canY }}>
           <m.div data-motion className={styles.layer} {...enter(96, 80)}>
             <m.div data-motion data-float="" className={styles.layer} style={{ rotate: canRotate, x: canX }}>
-              <ResponsiveImage image={can} priority sizes="(min-width: 64rem) 24rem, 56vw" className={styles.can} />
+              <Can3D
+                image={can}
+                priority
+                sizes="(min-width: 64rem) 24rem, 56vw"
+                className={styles.can}
+                label="linha"
+                accent="#FF5A1F"
+                scrollSpin={canSpin}
+              />
             </m.div>
           </m.div>
         </m.div>

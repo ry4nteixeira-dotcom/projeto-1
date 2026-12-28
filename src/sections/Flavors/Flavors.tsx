@@ -29,7 +29,7 @@ export function Flavors({ title }: { readonly title: string }) {
   return (
     <SectionShell id="sabores" title={title} className={styles.flavors} titleClassName={styles.title}>
       <div className={styles.body} style={palette}>
-        <FlavorStage flavor={flavor} direction={last.direction} />
+        <FlavorStage flavor={flavor} direction={last.direction} changed={last.changed} />
         <div className={styles.text}>
           <m.div
             key={flavor.id}

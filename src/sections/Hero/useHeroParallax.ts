@@ -20,6 +20,8 @@ export function useHeroParallax() {
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 120 * amount]);
   const echoX = useTransform(scrollYProgress, [0, 1], [0, -320 * amount]);
   const canY = useTransform(scrollYProgress, [0, 1], [0, -80 * amount]);
+  // Ao rolar, a lata dá quase uma volta a mais.
+  const canSpin = useTransform(scrollYProgress, [0, 1], [0, amount ? Math.PI * 1.6 : 0]);
 
   const pointer = useMotionValue(0);
   const tilt = useSpring(pointer, tilting);
@@ -31,5 +33,5 @@ export function useHeroParallax() {
   };
   const rest = () => pointer.set(0);
 
-  return { ref, titleY, echoX, canY, canRotate, canX, onPointerMove, rest };
+  return { ref, titleY, echoX, canY, canRotate, canX, canSpin, onPointerMove, rest };
 }

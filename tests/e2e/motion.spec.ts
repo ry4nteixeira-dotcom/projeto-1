@@ -39,9 +39,10 @@ test('as palavras do manifesto sobem com a rolagem e assentam', async ({ page })
 
 test('as janelas da cidade acendem conforme o manifesto chega', async ({ page }) => {
   await page.goto('/');
-  const last = page.locator('#manifesto [data-wave]').last();
-  const light = () => last.evaluate((el) => Number(getComputedStyle(el).opacity));
+  const city = page.locator('#manifesto [data-art="cidade"]');
+  const light = () => city.evaluate((el) => Number(el.getAttribute('data-lit')));
   await expect.poll(light).toBeLessThan(0.1);
-  await last.evaluate((el) => el.closest('article')!.scrollIntoView({ behavior: 'instant' }));
-  await expect.poll(light).toBeGreaterThan(0.95);
+  await city.evaluate((el) => el.closest('article')!.scrollIntoView({ behavior: 'instant' }));
+  // A última janela acende em 0,82 da chegada (cityScene.ts).
+  await expect.poll(light).toBeGreaterThan(0.85);
 });

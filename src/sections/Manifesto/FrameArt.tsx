@@ -1,67 +1,15 @@
 import { useTransform, type MotionValue } from 'motion/react';
 import * as m from 'motion/react-m';
+import { City } from './City';
 import styles from './Manifesto.module.css';
 
 /**
  * Arte decorativa de cada quadro, ligada ao texto: cidade acesa, pista, grave e o limite
- * rompido. Desenhada em SVG para o projeto; herda a cor do quadro e só se move com a rolagem.
+ * rompido. Desenhada para o projeto; a cidade é a única que se move sozinha (City.tsx).
  */
 
 interface ArtProps {
   readonly x: MotionValue<string>;
-}
-
-/** Prédios, de ponta a ponta: [posição, largura, altura]. */
-const buildings: readonly (readonly [number, number, number])[] = [
-  [0, 96, 210], [102, 74, 150], [182, 118, 300], [306, 84, 190], [396, 124, 260], [526, 70, 130], [602, 104, 230],
-  [712, 88, 320], [806, 120, 180], [932, 72, 250], [1010, 110, 140], [1126, 92, 285], [1224, 116, 200], [1346, 94, 260],
-];
-
-/** Janelas acesas em três levas, sorteadas por uma conta fixa; o resto fica apagado. */
-const waves: readonly [number, number][][] = [[], [], []];
-const dark: [number, number][] = [];
-buildings.forEach(([left, width, height], building) => {
-  for (let column = 0; column < Math.floor((width - 12) / 20); column += 1) {
-    for (let floor = 0; floor < Math.floor((height - 16) / 28); floor += 1) {
-      const seed = (building * 31 + column * 17 + floor * 13) % 23;
-      const at: [number, number] = [left + 12 + column * 20, 340 - height + 14 + floor * 28];
-      if (seed < 5) waves[seed % 3]?.push(at);
-      else dark.push(at);
-    }
-  }
-});
-
-const windows = (list: readonly (readonly [number, number])[]) =>
-  list.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="9" height="14" />);
-
-function Wave({ index, light }: { readonly index: number; readonly light: MotionValue<number> }) {
-  const opacity = useTransform(light, [0.15 + index * 0.2, 0.45 + index * 0.2], [0, 1]);
-  return (
-    <m.g data-wave={index} fill="var(--color-accent)" style={{ opacity }}>
-      {windows(waves[index] ?? [])}
-    </m.g>
-  );
-}
-
-/** A cidade acende conforme o quadro chega: "a cidade não fecha". */
-function City({ x, light }: ArtProps & { readonly light: MotionValue<number> }) {
-  return (
-    <m.svg data-art="cidade" className={styles.art} viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" style={{ x }} aria-hidden="true">
-      <g fill="currentColor" opacity="0.07">
-        {buildings.map(([left, width, height]) => (
-          <rect key={left} x={left} y={340 - height} width={width} height={height} />
-        ))}
-      </g>
-      <g fill="currentColor" opacity="0.1">
-        {windows(dark)}
-      </g>
-      <g data-twinkle="">
-        {waves.map((_, index) => (
-          <Wave key={index} index={index} light={light} />
-        ))}
-      </g>
-    </m.svg>
-  );
 }
 
 /** T03 (pista) e T04 (adesivo). */
@@ -116,7 +64,7 @@ interface FrameArtProps extends ArtProps {
 }
 
 export function FrameArt({ index, x, progress, light }: FrameArtProps) {
-  if (index === 0) return <City x={x} light={light} />;
+  if (index === 0) return <City progress={progress} light={light} />;
   if (index === 1) return <Track x={x} />;
   if (index === 2) return <Bass progress={progress} />;
   return <Break x={x} />;

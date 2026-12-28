@@ -51,31 +51,16 @@
   position: absolute;
   pointer-events: none;
 }
-/* 0: a cidade acesa, de ponta a ponta, abaixo do texto. */
+/* 0: a rua à noite, de ponta a ponta, abaixo do texto; o céu se dissolve no fundo. */
 .frame[data-tone='0'] .art {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: min(27%, 17rem);
+  height: min(50%, 30rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 45%);
 }
-/* Algumas janelas piscam devagar, só com o movimento ligado. */
-:global(html[data-motion='on']) .frame[data-tone='0'] [data-twinkle] {
-  animation: twinkle 3.2s steps(1) infinite;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 0.82;
-  }
-  56% {
-    opacity: 1;
-  }
-  78% {
-    opacity: 0.88;
-  }
+.frame[data-tone='0'] .text {
+  text-shadow: 0 0 24px var(--color-bg), 0 2px 6px var(--color-bg);
 }
 /* 1: a pista e o adesivo. A arte da pista é clara; no fundo claro ela inverte. */
 .track {
@@ -148,6 +133,9 @@
   }
   .frame[data-tone='1'] .panel {
     padding-bottom: 14rem;
+  }
+  .frame[data-tone='0'] .panel {
+    padding-bottom: 12rem;
   }
 }
 /* Telas baixas (celular deitado): a frase ocupa o quadro inteiro. */
