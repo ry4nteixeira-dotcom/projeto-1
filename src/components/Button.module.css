@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: 0;
+  font-weight: 700;
+  text-decoration: none;
+  /* Uma faixa atravessa o botão quando o ponteiro chega. */
+  background-image: linear-gradient(105deg, var(--fill) 0 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    transform var(--dur-ui) var(--ease-spring),
+    background-size var(--dur-swap) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
+}
+.solid {
+  --fill: var(--color-text);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+.outline {
+  --fill: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+.button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-size: 100% 100%;
+    transform: translateY(-3px);
+  }
+  .outline:hover {
+    color: var(--color-bg);
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

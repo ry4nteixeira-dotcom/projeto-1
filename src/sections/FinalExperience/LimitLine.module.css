@@ -1,0 +1,21 @@
+.line {
+  display: grid;
+  height: 3rem;
+  margin-inline: calc(-1 * var(--space-3));
+}
+.line svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6px;
+}
+.line path {
+  vector-effect: non-scaling-stroke;
+}
+@media (min-width: 48rem) {
+  .line {
+    height: 6rem;
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "volt-landing-page",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "assets:build": "node scripts/optimize-images.mjs",
+    "build:mvp": "vite build --mode mvp --outDir dist-mvp",
+    "test:e2e:mvp": "playwright test -c playwright.mvp.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "6.0.1",
+    "@fontsource-variable/instrument-sans": "6.0.0",
+    "gsap": "3.15.1",
+    "motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.78.0",
+    "vite": "8.4.6"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
