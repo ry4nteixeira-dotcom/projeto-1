@@ -11,6 +11,8 @@ import styles from './Flavors.module.css';
 /** Cor da fita nos renders de cada sabor (assets-src/3d). */
 const ribbons: Record<string, string> = { sodio: '#FF5A1F', ultravioleta: '#6B3BFF', giz: '#FFF1DA' };
 
+const labels: readonly CanLabel[] = ['sodio', 'ultravioleta', 'giz'];
+
 /** Ambiente e lata trocam juntos; interrompível, a última escolha vence. */
 interface FlavorStageProps {
   readonly flavor: Flavor;
@@ -51,6 +53,7 @@ export function FlavorStage({ flavor, direction, changed }: FlavorStageProps) {
                 className={styles.can}
                 label={flavor.id as CanLabel}
                 accent={ribbons[flavor.id] ?? flavor.palette.accent}
+                preload={labels}
                 arrive={changed && !reducedMotion ? direction : 0}
               />
             </div>

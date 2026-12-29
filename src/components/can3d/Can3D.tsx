@@ -6,10 +6,10 @@ import { ResponsiveImage } from '../ResponsiveImage';
 import styles from './Can3D.module.css';
 import { loadedRenderer, loadRenderer, onRendererLost } from './loader';
 
-/** Volta completa a cada 11 s. */
-const IDLE = (Math.PI * 2) / 11;
+/** Volta completa a cada 6 s. */
+const IDLE = (Math.PI * 2) / 6;
 /** Quanto depressa o impulso (arrasto, troca de sabor) volta ao ritmo normal. */
-const FRICTION = 2.2;
+const FRICTION = 3.5;
 
 export type CanLabel = 'linha' | 'sodio' | 'ultravioleta' | 'giz';
 
@@ -30,6 +30,8 @@ interface Can3DProps {
   readonly arrive?: number;
   /** Giro extra, em radianos, ligado à rolagem. */
   readonly scrollSpin?: MotionValue<number>;
+  /** Rótulos das próximas trocas: carregados antes, a lata nova já chega girando. */
+  readonly preload?: readonly CanLabel[];
 }
 
 /**
@@ -37,7 +39,7 @@ interface Can3DProps {
  * aceita o arrasto, com inércia. Sem WebGL, com economia de dados ou movimento reduzido,
  * fica o render parado.
  */
-export function Can3D({ image, sizes, priority, className, label, accent, arrive = 0, scrollSpin }: Can3DProps) {
+export function Can3D({ image, sizes, priority, className, label, accent, arrive = 0, scrollSpin, preload }: Can3DProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { reducedMotion, motionPaused } = useMotionState();
@@ -122,6 +124,7 @@ export function Can3D({ image, sizes, priority, className, label, accent, arrive
         void loadRenderer().then(async (renderer) => {
           await renderer?.load(url).catch(() => undefined);
           if (alive) spin.wake();
+          preload?.forEach((next) => void renderer?.load(labelUrl(next)).catch(() => undefined));
         });
       },
       { rootMargin: '100%' },
@@ -146,7 +149,7 @@ export function Can3D({ image, sizes, priority, className, label, accent, arrive
       unsubscribeLost();
       delete host.dataset['ready'];
     };
-  }, [label, accent, reducedMotion, scrollSpin]);
+  }, [label, accent, reducedMotion, scrollSpin, preload]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!box.current?.dataset['ready'] || !event.isPrimary) return;

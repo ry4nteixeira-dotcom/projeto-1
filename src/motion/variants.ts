@@ -55,8 +55,8 @@ export const cutReveal: MotionVariant = {
 export const flavorSwap: MotionVariant = {
   full: {
     hidden: { clipPath: 'circle(0% at 50% 60%)' },
-    visible: { clipPath: 'circle(150% at 50% 60%)', transition: transition(duration.entrance) },
-    exit: { opacity: 0, transition: { delay: seconds(duration.entrance), duration: 0.01 } },
+    visible: { clipPath: 'circle(150% at 50% 60%)', transition: transition(duration.swap) },
+    exit: { opacity: 0, transition: { delay: seconds(duration.swap), duration: 0.01 } },
   },
   reduced: fade(duration.micro),
 };
@@ -65,8 +65,8 @@ export const flavorSwap: MotionVariant = {
 export const flavorCan: MotionVariant = {
   full: {
     hidden: (side: number) => ({ x: `${side * 70}%`, rotate: side * 24, scale: 0.8 }),
-    visible: { x: '0%', rotate: 0, scale: 1, transition: spring.object },
-    exit: (side: number) => ({ x: `${side * -70}%`, rotate: side * -24, scale: 0.8, transition: transition(duration.swap) }),
+    visible: { x: '0%', rotate: 0, scale: 1, transition: spring.swap },
+    exit: (side: number) => ({ x: `${side * -70}%`, rotate: side * -24, scale: 0.8, transition: transition(duration.ui) }),
   },
   reduced: { hidden: {}, visible: {}, exit: {} },
 };
@@ -75,8 +75,8 @@ export const flavorCan: MotionVariant = {
 export const flavorName: MotionVariant = {
   full: {
     hidden: (side: number) => ({ x: `${side * -35}%` }),
-    visible: { x: '0%', transition: spring.object },
-    exit: (side: number) => ({ x: `${side * 35}%`, transition: transition(duration.swap) }),
+    visible: { x: '0%', transition: spring.swap },
+    exit: (side: number) => ({ x: `${side * 35}%`, transition: transition(duration.ui) }),
   },
   reduced: { hidden: {}, visible: {}, exit: {} },
 };

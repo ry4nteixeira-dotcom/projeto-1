@@ -20,6 +20,8 @@ export const spring = {
   ui: { type: 'spring', duration: 0.5, bounce: 0.2 },
   /** Objetos grandes (latas, letras): assentam com um balanço curto. */
   object: { type: 'spring', visualDuration: 0.6, bounce: 0.32 },
+  /** Troca de sabor: responde na hora ao toque. */
+  swap: { type: 'spring', visualDuration: 0.35, bounce: 0.22 },
 } as const;
 
 /** O Motion usa segundos. */

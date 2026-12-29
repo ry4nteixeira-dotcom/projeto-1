@@ -35,7 +35,7 @@ export function Flavors({ title }: { readonly title: string }) {
             key={flavor.id}
             initial={last.changed && !reducedMotion ? { y: 28 } : false}
             animate={{ y: 0 }}
-            transition={spring.object}
+            transition={spring.swap}
           >
             <h3 className={styles.name}>{flavor.name}</h3>
             <p>{flavor.sensory}</p>
