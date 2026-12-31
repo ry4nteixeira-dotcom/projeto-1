@@ -1,6 +1,10 @@
 /** O código 3D e os rótulos só chegam quando uma lata se aproxima da tela. */
 import type { CanRenderer } from './renderer';
 
+export type CanLabel = 'linha' | 'sodio' | 'ultravioleta' | 'giz';
+
+export const labelUrl = (label: CanLabel): string => `${import.meta.env.BASE_URL}images/label-${label}.webp`;
+
 let ready: CanRenderer | null = null;
 let loading: Promise<CanRenderer | null> | null = null;
 const lostListeners = new Set<() => void>();

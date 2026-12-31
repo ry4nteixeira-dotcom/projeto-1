@@ -47,7 +47,7 @@
   z-index: var(--layer-raised);
   justify-self: end;
   align-self: stretch;
-  width: min(52%, 24rem);
+  width: min(68%, 24rem);
   position: relative;
   min-height: 0;
   margin-top: 12vw;

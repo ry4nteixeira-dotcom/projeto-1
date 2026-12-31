@@ -9,7 +9,7 @@ import { startReveal } from './reveal';
 const captions = ['Uma lata.', 'Uma linha.', brand.slogan];
 const still = canAsset('can-hero', `Lata de ${brand.name} envolta pela linha de energia`);
 
-/** Economia de dados pedida pelo visitante: os 60 quadros não são baixados. */
+/** Economia de dados pedida pelo visitante: o 3D não é baixado. */
 const savesData = (): boolean =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
@@ -54,7 +54,7 @@ export function CanReveal() {
             aria-label={`Lata de ${brand.name} girando enquanto a página rola`}
           />
         )}
-        {/* Lata parada: sem movimento, pausado ou enquanto os quadros não chegam. */}
+        {/* Lata parada: sem movimento, pausado, sem WebGL ou enquanto o 3D não chega. */}
         {!(animate && ready) && <ResponsiveImage image={still} sizes="(min-width: 48rem) 24rem, 60vw" className={styles.can} />}
         {(animate ? captions : [brand.slogan]).map((caption) => (
           <p key={caption} className={styles.caption} data-caption="">

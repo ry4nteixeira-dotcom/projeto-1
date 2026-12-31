@@ -29,6 +29,7 @@ O ambiente virtual fica fora do repositório (cerca de 1 GB). Modelo, materiais,
 
 Latas (1200 x 2400): `--camera hero --line --drops --width 1200 --samples 48`, com o rótulo de cada sabor e `--accent`. Frente: `--camera front --drops`.
 
-Sequência (60 quadros): `--camera hero --line --drops --width 540 --samples 20 --frames 60 --out <pasta>`, convertidos para AVIF em `public/images/reveal/`.
+A apresentação em "A lata" não usa mais quadros renderizados: a volta é desenhada ao vivo (`src/components/can3d`), com a mesma câmera de `--frames`.
+O verso dos rótulos (slogan e frase do sabor) foi acrescentado depois dos renders parados, que mostram só a frente.
 
 Cenas do Universo: `python scenes.py ../masters 960 48`.

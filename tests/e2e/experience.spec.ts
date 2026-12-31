@@ -38,8 +38,8 @@ test.describe('sabores cabem na tela', () => {
 test.describe('apresentação da lata', () => {
   const stage = '#lata [data-reveal]';
 
-  test('mostra a lata parada enquanto os quadros não chegam', async ({ page }) => {
-    await page.route(/images\/reveal\//, () => {
+  test('mostra a lata parada enquanto o 3D não chega', async ({ page }) => {
+    await page.route(/images\/label-linha/, () => {
       /* nunca responde */
     });
     await page.goto('./');
@@ -47,10 +47,10 @@ test.describe('apresentação da lata', () => {
     await expect(page.locator(`${stage} img`)).toBeVisible();
   });
 
-  test('se um quadro falhar, fica a lata parada, sem erro solto', async ({ page }) => {
+  test('se o rótulo falhar, fica a lata parada, sem erro solto', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.route(/images\/reveal\/030/, (route) => route.abort());
+    await page.route(/images\/label-linha/, (route) => route.abort());
     await page.goto('./');
     await jump(page, 'lata');
     await expect(page.locator(`${stage} canvas`)).toHaveCount(0);
