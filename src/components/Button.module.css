@@ -38,6 +38,7 @@
   .outline:hover {
     color: var(--color-bg);
   }
+  /* Vence o hover: pressionar ainda afunda o botão. */
   .button:active {
     transform: scale(0.97);
   }

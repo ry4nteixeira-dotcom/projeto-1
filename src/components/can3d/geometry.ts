@@ -17,7 +17,7 @@ const PROFILE: readonly (readonly [number, number])[] = [
   [0, -2.22], [0.55, -2.25], [0.72, -2.38], [0.8, -2.4], [0.9, -2.33],
   [1, -2.16], [1, LABEL_BOTTOM], [1, LABEL_TOP], [1, 2.14],
   [0.97, 2.22], [0.86, 2.38], [0.855, 2.44], [0.875, 2.47], [0.865, 2.5],
-  [0.83, 2.5], [0.8, 2.42], [0.74, 2.4], [0, 2.41],
+  [0.83, 2.5], [0.8, 2.42], [0.74, 2.4], [0.62, 2.385], [0.57, 2.41], [0, 2.42],
 ];
 const SEGMENTS = 144;
 const TAU = Math.PI * 2;
@@ -99,7 +99,7 @@ function body(builder: Builder): void {
   }
 }
 
-function sphere(builder: Builder, center: Vec, scale: Vec, material: number, columns = 10, rows = 7): void {
+function sphere(builder: Builder, center: Vec, scale: Vec, material: number, columns = 10, rows = 7, u = 0): void {
   builder.grid(columns, rows, (column, row) => {
     const phi = (row / rows) * Math.PI - Math.PI / 2;
     const theta = (column / columns) * TAU;
@@ -108,6 +108,7 @@ function sphere(builder: Builder, center: Vec, scale: Vec, material: number, col
       [center[0] + n[0] * scale[0], center[1] + n[1] * scale[1], center[2] + n[2] * scale[2]],
       unit([n[0] / scale[0], n[1] / scale[1], n[2] / scale[2]]),
       material,
+      u,
     );
   });
 }
@@ -126,6 +127,17 @@ function lid(builder: Builder): void {
     );
   });
   sphere(builder, [0, 2.43, -0.12], [0.12, 0.035, 0.19], MATERIAL.metal, 24, 8);
+  // O vinco do bocal, à frente do anel.
+  builder.grid(40, 6, (column, row) => {
+    const a = (column / 40) * TAU;
+    const b = (row / 6) * TAU;
+    const radius = 1 + 0.09 * Math.cos(b);
+    return builder.vertex(
+      [0.17 * radius * Math.cos(a), 2.418 + 0.012 * Math.sin(b), 0.36 - 0.13 * radius * Math.sin(a)],
+      unit([Math.cos(b) * Math.cos(a), Math.sin(b), -Math.cos(b) * Math.sin(a)]),
+      MATERIAL.metal,
+    );
+  });
 }
 
 /** Trecho da fita em hélice, afinando nas pontas (ribbon() em render.py). */
@@ -150,7 +162,7 @@ function ribbon(builder: Builder, material: number, thickness: number, phase: nu
     const radius = thickness * Math.max(0.02, Math.sin(local * Math.PI) ** 0.55 * swell);
     const turn = (column / sides) * TAU;
     const normal = add([side[0] * Math.cos(turn), side[1] * Math.cos(turn), side[2] * Math.cos(turn)], up, Math.sin(turn));
-    return builder.vertex(add(center, normal, radius), normal, material);
+    return builder.vertex(add(center, normal, radius), normal, material, t);
   });
 }
 
@@ -162,7 +174,7 @@ function splashes(builder: Builder): void {
     const radius = 1.12 + next() * 0.26;
     const height = -1.85 + 2.7 * t - 0.4 + next() * 0.85;
     const size = 0.008 + 0.05 * next() ** 3;
-    sphere(builder, [radius * Math.sin(angle), height, radius * Math.cos(angle)], [size, size * (1 + next() * 0.9), size], MATERIAL.ribbon);
+    sphere(builder, [radius * Math.sin(angle), height, radius * Math.cos(angle)], [size, size * (1 + next() * 0.9), size], MATERIAL.ribbon, 10, 7, t);
   }
 }
 

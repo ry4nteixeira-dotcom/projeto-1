@@ -10,7 +10,7 @@
 .title {
   margin: 0;
   padding: var(--space-section) var(--space-3) var(--space-5);
-  font-size: clamp(3.25rem, 16.4vw, 18rem);
+  font-size: clamp(3.25rem, 15.4vw, 18rem);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.82;
@@ -72,7 +72,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 42%;
-  transition: scale var(--dur-entrance) var(--ease-out);
+  transition: scale var(--dur-swap) var(--ease-out);
 }
 .tile[aria-pressed='true'] .art {
   scale: 1.22;

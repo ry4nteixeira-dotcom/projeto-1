@@ -4,16 +4,19 @@ import type { ImageAsset } from '../../content/types';
 import { useMotionState } from '../../motion/motionContext';
 import { ResponsiveImage } from '../ResponsiveImage';
 import styles from './Can3D.module.css';
-import { loadedRenderer, loadRenderer, onRendererLost } from './loader';
+import { labelUrl, loadedRenderer, loadRenderer, onRendererLost, type CanLabel } from './loader';
 
 /** Volta completa a cada 6 s. */
 const IDLE = (Math.PI * 2) / 6;
 /** Quanto depressa o impulso (arrasto, troca de sabor) volta ao ritmo normal. */
 const FRICTION = 3.5;
+/** A cada ciclo, o pulso de energia sobe a fita uma vez (segundos). */
+const PULSE_EVERY = 3.2;
+const PULSE_FOR = 1.1;
+/** A lata se inclina com a força do impulso, até este limite (radianos). */
+const LEAN_MAX = 0.09;
 
-export type CanLabel = 'linha' | 'sodio' | 'ultravioleta' | 'giz';
-
-const labelUrl = (label: CanLabel): string => `${import.meta.env.BASE_URL}images/label-${label}.webp`;
+export type { CanLabel };
 
 const savesData = (): boolean =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -35,8 +38,8 @@ interface Can3DProps {
 }
 
 /**
- * Propósito: apresentar o produto como objeto. A lata gira em 3D sob luzes paradas e
- * aceita o arrasto, com inércia. Sem WebGL, com economia de dados ou movimento reduzido,
+ * Propósito: apresentar o produto como objeto. A lata gira em 3D sob luzes paradas,
+ * aceita o arrasto com inércia e se inclina com o impulso. Sem WebGL, com economia de dados ou movimento reduzido,
  * fica o render parado.
  */
 export function Can3D({ image, sizes, priority, className, label, accent, arrive = 0, scrollSpin, preload }: Can3DProps) {
@@ -46,6 +49,8 @@ export function Can3D({ image, sizes, priority, className, label, accent, arrive
   const state = useRef({
     angle: -arrive * Math.PI * 2,
     velocity: arrive * Math.PI * 2 * FRICTION,
+    lean: 0,
+    clock: 0,
     paused: motionPaused,
     drag: null as { x: number; time: number } | null,
     wake: () => {},
@@ -73,21 +78,34 @@ export function Can3D({ image, sizes, priority, className, label, accent, arrive
       if (!renderer) return false;
       const scroll = scrollSpin?.get() ?? 0;
       const angle = spin.angle + scroll;
+      const sweep = (spin.clock % PULSE_EVERY) / PULSE_FOR;
+      const pulse = spin.paused || sweep > 1 ? -1 : sweep * 1.3 - 0.15;
       // A fita gira mais devagar que a lata: dá profundidade.
-      return renderer.draw(target, { label: url, accent, angle, ribbon: angle * 0.45 });
+      return renderer.draw(target, { label: url, accent, angle, ribbon: angle * 0.45, lean: spin.lean, pulse });
     };
 
     const tick = (now: number) => {
       frame = 0;
       const step = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
       last = now;
+      // Antes do primeiro quadro nada anda: a lata 3D nasce no mesmo ângulo da foto, sem
+      // imagem dobrada na fusão. Quem carrega chama `wake`.
+      if (!shown) {
+        if (!paint()) return;
+        show('fade');
+      }
+      const cruise = spin.paused ? 0 : IDLE;
       if (!spin.drag) {
-        const cruise = spin.paused ? 0 : IDLE;
         spin.velocity = cruise + (spin.velocity - cruise) * Math.exp(-FRICTION * step);
         spin.angle += spin.velocity * step;
       }
-      if (paint() && !shown) show('fade');
-      const still = spin.paused && !spin.drag && Math.abs(spin.velocity) < 0.02;
+      const resting = spin.drag !== null && now - spin.drag.time > 80;
+      const push = resting ? 0 : spin.velocity - cruise;
+      const lean = Math.max(-LEAN_MAX, Math.min(LEAN_MAX, -push * 0.008));
+      spin.lean += (lean - spin.lean) * (1 - Math.exp(-10 * step));
+      spin.clock += step;
+      paint();
+      const still = spin.paused && !spin.drag && Math.abs(spin.velocity) < 0.02 && Math.abs(spin.lean) < 0.001;
       if (visible && !still) frame = requestAnimationFrame(tick);
     };
     spin.wake = () => {

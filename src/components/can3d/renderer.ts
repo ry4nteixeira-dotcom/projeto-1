@@ -10,6 +10,12 @@ export interface CanDraw {
   /** Giro da lata e da fita, em radianos, a partir do enquadramento do render. */
   readonly angle: number;
   readonly ribbon: number;
+  /** Inclinação da lata no plano da tela, em radianos. */
+  readonly lean?: number;
+  /** Posição do pulso de energia na fita (0 a 1); fora disso, apagado. */
+  readonly pulse?: number;
+  /** Câmera: 0 olha de cima, 1 é o enquadramento do render. */
+  readonly lift?: number;
 }
 
 export interface CanRenderer {
@@ -25,6 +31,7 @@ layout(location = 2) in vec2 uv;
 layout(location = 3) in float material;
 uniform mat4 camera;
 uniform float angle;
+uniform float lean;
 out vec3 vWorld;
 out vec3 vNormal;
 out vec3 vTangent;
@@ -32,7 +39,9 @@ out vec2 vUv;
 flat out int vMaterial;
 void main() {
   float c = cos(angle), s = sin(angle);
-  mat3 spin = mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c);
+  mat3 turn = mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c);
+  float cl = cos(lean), sl = sin(lean);
+  mat3 spin = mat3(cl, sl, 0.0, -sl, cl, 0.0, 0.0, 0.0, 1.0) * turn;
   vWorld = spin * position;
   vNormal = spin * normal;
   vTangent = spin * normalize(vec3(position.z, 0.0, -position.x) + vec3(1e-5, 0.0, 0.0));
@@ -53,6 +62,7 @@ uniform sampler2D label;
 uniform sampler2D drops;
 uniform vec3 accent;
 uniform vec3 eye;
+uniform float pulse;
 out vec4 color;
 
 const float PI = 3.14159265;
@@ -128,12 +138,24 @@ void main() {
     float facing = max(dot(n, view), 0.0);
     result = base * (0.62 + 0.55 * lambert(n, vec3(-4.0, 5.0, 6.0)) + 0.25 * pow(1.0 - facing, 2.0));
     result += pow(max(dot(reflect(-view, n), normalize(vec3(-6.0, 4.0, 7.0))), 0.0), 40.0) * 0.9;
+    // A linha de energia: um clarão que sobe pela fita.
+    float band = exp(-pow((vUv.x - pulse) / 0.06, 2.0));
+    result += band * mix(base, vec3(1.0), 0.55) * 0.9;
   }
 
-  color = vec4(pow(clamp(result, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+  // Ombro suave: os brilhos do alumínio não estouram em branco chapado.
+  vec3 over = max(result - 0.8, 0.0);
+  result = min(result, 0.8) + 0.2 * (1.0 - exp(-over / 0.2));
+  // Um pouco de ruído desfaz as faixas nos escuros.
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  color = vec4(pow(max(result, 0.0), vec3(1.0 / 2.2)) + grain / 255.0, 1.0);
 }`;
 
-const EYE: readonly [number, number, number] = [0, 4.3, 17.5];
+type Point = readonly [number, number, number];
+
+const EYE: Point = [0, 4.3, 17.5];
+/** De onde a apresentação da lata começa (render.py, `--frames`). */
+const EYE_TOP: Point = [0, 9.5, 15.5];
 const TARGET_Y = 0.02;
 /** Lente de 105 mm com sensor vertical de 36 mm, como no Blender. */
 const HALF_FOV = 18 / 105;
@@ -141,19 +163,19 @@ const HALF_FOV = 18 / 105;
 const BASE_TURN = (-12 * Math.PI) / 180;
 
 /** Perspectiva × olhar. Em caixas mais estreitas que 1:2, afasta para a lata caber. */
-function cameraMatrix(aspect: number): Float32Array {
+function cameraMatrix(aspect: number, eye: Point): Float32Array {
   const half = HALF_FOV * Math.max(1, 0.5 / aspect);
   const [near, far] = [1, 60];
   const fy = 1 / half;
   const fx = fy / aspect;
-  const length = Math.hypot(EYE[1] - TARGET_Y, EYE[2]);
-  const up = EYE[2] / length;
-  const back = (EYE[1] - TARGET_Y) / length;
+  const length = Math.hypot(eye[1] - TARGET_Y, eye[2]);
+  const up = eye[2] / length;
+  const back = (eye[1] - TARGET_Y) / length;
   // Linhas da visão: direita (x), cima, atrás.
   const rows = [
     [1, 0, 0, 0],
-    [0, up, -back, -up * EYE[1] + back * EYE[2]],
-    [0, back, up, -back * EYE[1] - up * EYE[2]],
+    [0, up, -back, -up * eye[1] + back * eye[2]],
+    [0, back, up, -back * eye[1] - up * eye[2]],
   ] as const;
   const a = (far + near) / (near - far);
   const b = (2 * far * near) / (near - far);
@@ -246,10 +268,16 @@ export function createRenderer(onLost: () => void): CanRenderer | null {
   };
 
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const at = { camera: uniform('camera'), angle: uniform('angle'), accent: uniform('accent') };
+  const at = {
+    camera: uniform('camera'),
+    angle: uniform('angle'),
+    accent: uniform('accent'),
+    eye: uniform('eye'),
+    lean: uniform('lean'),
+    pulse: uniform('pulse'),
+  };
   gl.uniform1i(uniform('label'), 0);
   gl.uniform1i(uniform('drops'), 1);
-  gl.uniform3f(uniform('eye'), ...EYE);
   gl.enable(gl.DEPTH_TEST);
 
   const draw = (target: CanvasRenderingContext2D, scene: CanDraw): boolean => {
@@ -263,7 +291,12 @@ export function createRenderer(onLost: () => void): CanRenderer | null {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, map);
-    gl.uniformMatrix4fv(at.camera, false, cameraMatrix(width / height));
+    const lift = scene.lift ?? 1;
+    const [x, y, z] = EYE.map((value, i) => EYE_TOP[i]! + (value - EYE_TOP[i]!) * lift) as [number, number, number];
+    gl.uniform3f(at.eye, x, y, z);
+    gl.uniformMatrix4fv(at.camera, false, cameraMatrix(width / height, [x, y, z]));
+    gl.uniform1f(at.lean, scene.lean ?? 0);
+    gl.uniform1f(at.pulse, scene.pulse ?? -1);
     gl.uniform3f(at.accent, ...linear(scene.accent));
     gl.uniform1f(at.angle, BASE_TURN + scene.angle);
     gl.drawElements(gl.TRIANGLES, mesh.canCount, gl.UNSIGNED_INT, 0);

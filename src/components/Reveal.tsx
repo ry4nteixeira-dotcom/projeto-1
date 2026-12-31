@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 import { useMotionState } from '../motion/motionContext';
-import { seconds, spring } from '../motion/tokens';
+import { duration, easing, seconds } from '../motion/tokens';
 
 interface RevealProps {
   readonly children: ReactNode;
@@ -20,10 +20,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <m.div
       className={className}
-      initial={still ? false : { y: 40 }}
+      initial={still ? false : { y: 24 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ ...spring.object, delay: seconds(delay) }}
+      transition={{ duration: seconds(duration.swap), ease: easing.out, delay: seconds(delay) }}
     >
       {children}
     </m.div>
